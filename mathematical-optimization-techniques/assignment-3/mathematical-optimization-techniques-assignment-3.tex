@@ -1,0 +1,773 @@
+\documentclass{article}
+\usepackage[a4paper, margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\allowdisplaybreaks
+\author{Mostafa Hassanein}
+\title{
+  MTH-645 Optimization Techniques \\
+  Assignment (3)}
+\date{29 May 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{1}
+ Find a linear model that approximates the function with values $F(2,1) = 4$, $F(2,1.1) = 4.2$, and $F (1.9,1) = 4.1$. Hence, find the minimum of this model within the circular trust region centered at $(2, 1)$ and of radius equals $0.1$.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\begin{align*}
+  &F(x) \text{ is linear} &&\\
+  \implies& F(x) = Ax + b &&\\
+  \implies& F(x)
+  =
+  \begin{bmatrix}
+    a_1 & a_2
+  \end{bmatrix}
+  \begin{bmatrix}
+    x_1 \\ x_2
+  \end{bmatrix}
+  + 
+  b &&\\
+  \implies& F(x)
+  =
+  a_1 x_1 + a_2 x_2 + b
+\end{align*}
+
+\begin{align}
+  F(2,1) &= 4 \nonumber &&\\
+  2a_1 + a_2 + b &= 4 \label{1.1}
+\end{align}
+
+\begin{align}
+  F(2,1.1) &= 4.2 \nonumber &&\\
+  2 a_1 + 1.1 a_2 + b &= 4.2 \label{1.2}
+\end{align}
+
+\begin{align}
+  F(1.9,1) &= 4.1 \nonumber &&\\
+  1.9 a_1 + a_2 + b &= 4.1 \label{1.3}
+\end{align}
+
+Solving \eqref{1.1}, \eqref{1.2}, \eqref{1.3} simultaneously, we get:
+\begin{align*}
+  a_1 &= -1 &&\\
+  a_2 &= 2 &&\\
+  b &= 4
+\end{align*}
+
+$\implies F(x) = -x_1 + 2x_2 + 4.$
+\newline
+
+\noindent
+\underline{iteration 1:}
+\begin{align*}
+  x_c &= (2,1) &&\\
+  r &= 0.1
+\end{align*}
+
+Since $F$ is linear, then the minimum lies on the boundary of the trust region.
+
+To find the exact point, we follow the steepest descent direction a distance $r$.
+
+\begin{align*}
+  \nabla F &= (-1, 2). &&\\
+  x^* &= x_c + \frac{\nabla F}{\vert\vert \nabla F \vert\vert} r &&\\
+  &= (2,1) + \frac{(-1,2)}{\sqrt{5}} 0.1 = (1.78, 1.44).
+\end{align*}
+\newpage
+
+\section*{2.}
+List all possible combinations for active constraints then use KKT optimality conditions to find optimum:
+ 
+i) Min. 
+\begin{align*}
+  F(x) = 2x_1^2 + x_2^2
+\end{align*}
+
+such that:
+
+\begin{align*}
+  c_1(x):
+  \begin{bmatrix} x_1 - 3 & x_2 -3 \end{bmatrix}
+  \begin{bmatrix} 2 & 1 \\ 1 & 2\end{bmatrix}^{-1}
+  \begin{bmatrix} x_1 - 3 \\ x_2 -3 \end{bmatrix} \leq 1.
+\end{align*}
+\newline
+
+ii) Min. 
+\begin{align*}
+  F(x) = x_1 - x_2 + 2x_3
+\end{align*}
+
+such that:
+
+\begin{align*}
+  c_1(x)&: x_1 + x_2 -2x_3 = 0 &&\\
+  c_2(x)&: x_1 + x_2 + x_3 = 1 &&\\
+  c_3(x)&: x_1,  x_2, x_3 \geq 0
+\end{align*}
+\newline
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\textbf{\underline{i)}}
+\newline
+
+The set of possible active constraints is:
+\begin{align*}
+  P = \{ \{ \emptyset \}, \{c_1\} \}.
+\end{align*}
+
+First, let's rewrite and expand the constraint $c_1$:
+\begin{align*}
+  c_1(x):
+  &\begin{bmatrix} x_1 - 3 & x_2 -3 \end{bmatrix}
+  \begin{bmatrix} 2 & 1 \\ 1 & 2\end{bmatrix}^{-1}
+  \begin{bmatrix} x_1 - 3 \\ x_2 -3 \end{bmatrix} 
+  - 1 \leq 0 &&\\
+  & \frac{2}{3} x_1^2 
+  - \frac{2}{3} x_1 x_2 
+  + \frac{2}{3} x_2^2
+  - 2x_1
+  - 2x_2
+  + 5 \leq 0
+\end{align*}
+\newline
+
+Next, we apply the KKT first-order condiiton:
+\begin{align*}
+  \nabla F(x^*) &= \sum_{i} \lambda_i \nabla c_i(x^*) \qquad \lambda_i \geq 0 &&\\
+  \begin{bmatrix} 4x_1 \\ 2x_2 \end{bmatrix}
+  &=
+  \lambda \begin{bmatrix} 
+    \frac{4}{3} x_1 - \frac{2}{3} x_2 - 2 \\
+    \frac{4}{3} x_2 - \frac{2}{3} x_1 - 2
+  \end{bmatrix}
+\end{align*}
+
+$\implies$
+\begin{align}
+  4x_1 = \lambda \left( \frac{4}{3} x_1 - \frac{2}{3} x_2 - 2 \right) \label{2.1.1} &&\\
+  2x_2 = \lambda \left( \frac{4}{3} x_2 - \frac{2}{3} x_1 - 2 \right) \label{2.1.2}
+\end{align}
+
+Applying the complementary slackness condition:
+\begin{align}
+  \lambda c_1(x) &= 0 \nonumber &&\\
+  \lambda 
+  \left (
+      \frac{2}{3} x_1^2 
+    - \frac{2}{3} x_1 x_2 
+    + \frac{2}{3} x_2^2
+    - 2x_1
+    - 2x_2
+    + 5
+  \right)
+  &= 0. \label{2.1.3}
+\end{align}
+
+$\implies \: \lambda = 0 \text{ or } c_1(x) = 0$.
+
+\begin{align}
+  \text{Assume }& \lambda = 0 \label{2.1.4} &&\\
+  \eqref{2.1.1}, \eqref{2.1.2}, \eqref{2.1.4} &\implies x_1 = 0 \text{ and } x_2 = 0 \nonumber &&\\
+  &\implies c_1(x) = 6 \not \leq 0\nonumber &&\\
+  &\text{Infeasible.} \nonumber
+\end{align}
+
+\begin{align}
+  &\text{Assume } c_1(x) = 0 \nonumber &&\\
+  &\implies \frac{2}{3} x_1^2 
+  - \frac{2}{3} x_1 x_2 
+  + \frac{2}{3} x_2^2
+  - 2x_1
+  - 2x_2
+  + 5 
+  = 0 \label{2.1.5} &&\\
+  &\text{Divide equation \eqref{2.1.1} by equation \eqref{2.1.2}}: \frac{2x_1}{x_2} = \frac{\left( \frac{4}{3} x_2 - \frac{2}{3} x_1 - 2 \right)}{\left( \frac{4}{3} x_1 - \frac{2}{3} x_2 - 2 \right)} \label{2.1.6} &&\\
+  &\text{Solve } \eqref{2.1.5} \text{ and } \eqref{2.1.6} \text{ simultaneously } \implies 
+  x_1 = 1.97 \text{ and } x_2 = 1.65 \text \quad {or} \quad x_1 = 4.10 \text { and } x_2 = 4.33 \nonumber &&\\
+  &x_1 = 1.97 \text{ and } x_2 = 1.65  \implies \lambda = -16.65 \nonumber &&\\
+  &x_1 = 4.10 \text { and } x_2 = 4.33 \implies \lambda = 28.28 \nonumber &&\\
+  &\implies x^* = (4.10, 4.33), \quad F(x^*) = 52.37. \nonumber
+\end{align}
+\newline
+
+\textbf{\underline{ii)}}
+\newline
+
+The set of possible active constraints is:
+\begin{align*}
+  P = \{ 
+  &\{c_1 , c_2\}, &&\\
+  &\{c_1, c_2, c_3\}, \{c_1, c_2, c_4\}, \{c_1, c_2, c_5\}, &&\\ 
+  &\{c_1, c_2, c_3, c_4\}, \{c_1, c_2, c_3, c_5\}, &&\\ 
+  &\{c_1, c_2, c_4, c_5\}, &&\\
+  &\{c_1, c_2, c_3, c_4, c_5\} \}.
+\end{align*}
+
+Next, we apply the KKT first-order condiiton:
+\begin{align*}
+  \nabla F(x^*) &= \sum_{i} \lambda_i \nabla c_i(x^*) \qquad \lambda_i \geq 0 &&\\
+  \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix}
+  &=
+  \lambda_1 \begin{bmatrix} 1 \\ 1 \\ -2 \end{bmatrix}
+  +
+  \lambda_2 \begin{bmatrix} 1 \\ 1 \\ -2 \end{bmatrix}
+  +
+  \lambda_3 \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}
+  +
+  \lambda_4 \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
+  +
+  \lambda_5 \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+\end{align*}
+
+$\implies$
+\begin{align}
+  \lambda_1 + \lambda_2 + \lambda_3 &= 1 \label{2.2.1} &&\\
+  \lambda_1 + \lambda_2 + \lambda_4 &= -1 \label{2.2.2} &&\\
+  -2\lambda_1 + -2\lambda_2 + \lambda_5 &= 2 \label{2.2.3}.
+\end{align}
+
+Applying the complementary slackness condition:
+\begin{align*}
+  \lambda_i c_i(x) &= 0.
+\end{align*}
+
+\underline{i = 1:}
+\begin{align}
+  \lambda_1 \left(x_1 + x_2 -2x_3\right) &= 0 \nonumber &&\\
+  c_1 \text{ is an equality constraint } \implies& \lambda \text{ is not necessarily zero } \nonumber &&\\
+  \implies& x_1 + x_2 -2x_3 = 0. \label{2.2.4} 
+\end{align}
+
+\underline{i = 2:}
+\begin{align}
+  \lambda_3 \left(x_1 + x_2 + x_3 - 1 \right) &= 0 \nonumber &&\\
+  c_2 \text{ is an equality constraint } \implies& \lambda \text{ is not necessarily zero } \nonumber &&\\
+  \implies& x_1 + x_2 + x_3 - 1 = 0. \label{2.2.5} 
+\end{align}
+
+\underline{i = 3:}
+\begin{align}
+  \lambda_3 x_1 &= 0 \nonumber &&\\
+  c_3 \text{ is an inequality constraint } \implies& \lambda \geq 0 \nonumber &&\\
+  \implies& \lambda = 0 \quad \text{ or } \quad x_1 = 0. \label{2.2.6} 
+\end{align}
+
+\underline{i = 4:}
+\begin{align}
+  \lambda_4 x_2 &= 0 \nonumber &&\\
+  c_4 \text{ is an inequality constraint } \implies& \lambda \geq 0 \nonumber &&\\
+  \implies& \lambda = 0 \quad \text{ or } \quad x_2 = 0. \label{2.2.8} 
+\end{align}
+
+
+\underline{i = 5:}
+\begin{align}
+  \lambda_5 x_3 &= 0 \nonumber &&\\
+  c_5 \text{ is an inequality constraint } \implies& \lambda \geq 0 \nonumber &&\\
+  \implies& \lambda = 0 \quad \text{ or } \quad x_3 = 0. \label{2.2.7} 
+\end{align}
+
+\begin{align}
+  &\text{Solve } \eqref{2.2.1}, \eqref{2.2.2}, \eqref{2.2.3}, \eqref{2.2.4}, \eqref{2.2.5}, \eqref{2.2.6} \text{ simultaneously } \implies 
+  x_1 = 0, \quad x_2 = \frac{2}{3}, \quad x_3 = \frac{1}{3}\nonumber &&\\
+  &\implies x^* = (0, \frac{2}{3}, \frac{1}{3}), \quad F(x^*) = 0. \nonumber
+\end{align}
+\newpage
+
+\section*{3.}
+Use Rosen's gradient projection to solve:
+\begin{align*}
+  \text{Minimize}:& F(x) = (x_1 - 2)^2 + (x_2 - 2)^2 &&\\
+  \text{Such that}:\: & c_1:\: x_1 + 2x_2 \leq 5, &&\\
+  & c_2:\: 4x_1 + 3x_2 \leq 10, &&\\
+  & c_3:\: 4x_1 + x_2 \leq 7, &&\\
+  & c_4:\: -x_1 \leq 0 &&\\
+  & c_5:\: -x_2 \leq 0 &&\\
+  \text{Start at}:\: & x_1 = 1, \: x_2 = 0.
+\end{align*}
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\underline{iter 1: $x^0=(1,0)$:}
+
+Check the active constraints at $x^0$:
+\begin{align*}
+  &c_1: 1 \leq 5 &\text{(inactive)} &&\\
+  &c_2: 4 \leq 10 &\text{(inactive)} &&\\
+  &c_3: 4 \leq 7 &\text{(inactive)} &&\\
+  &c_4: -1 \leq 0 &\text{(inactive)} &&\\
+  &c_5: 0 = 0 &\text{(active)} &&\\
+\end{align*}
+
+Compute $s^0$:
+\begin{align*}
+  N &= \nabla(c_5) = (0, -1). &&\\
+  \nabla (F) &= (2(x_1 - 2), 2(x_2 -2)) &&\\
+  g^{0} &= (-2, 0) &&\\
+  p^0 &= I - N(N^T N)^{-1} N^T = \begin{bmatrix}1 & 0 \\ 0 & 0 \end{bmatrix} &&\\
+  s^0 &= p^0 (-g^0) = \begin{bmatrix}2 \\ 0 \end{bmatrix} &&\\
+  x^1 &= x^0 + \alpha s^0 = \begin{bmatrix}1 \\ 0 \end{bmatrix} + \alpha \begin{bmatrix}2 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 + 2\alpha \\ 0 \end{bmatrix}
+\end{align*}
+
+Compute $\alpha$:
+\begin{align*}
+  &c_1: 1 + 2\alpha \leq 5  &&\\
+  &c_2: 4 + 8\alpha \leq 10 &&\\
+  &c_3: 4 + 8\alpha \leq 7  &&\\
+  &c_4: -1 - 2\alpha \leq 0  &&\\
+  &c_5: 0 \leq 0  &&\\
+  &c_1 \implies \alpha \leq 2 &&\\
+  &c_2 \implies \alpha \leq \frac{3}{4} &&\\
+  &c_3 \implies \alpha \leq \frac{3}{8} &&\\
+  &c_4 \implies \alpha \geq -\frac{1}{2} &&\\
+  \implies& \alpha = \frac{3}{8} \text{ is feasible} &&\\
+  &x^1 = \begin{bmatrix} \frac{7}{4} \\ 0 \end{bmatrix}.
+\end{align*}
+
+\underline{iter 2: $x^1=(\frac{7}{4}, 0)$:}
+
+Check the active constraints at $x^1$:
+\begin{align*}
+  &c_1: \frac{7}{4} \leq 5 &\text{(inactive)} &&\\
+  &c_2: 7 \leq 10 &\text{(inactive)} &&\\
+  &c_3: 7 = 7 &\text{(active)} &&\\
+  &c_4: -\frac{7}{4} \leq 0 &\text{(inactive)} &&\\
+  &c_5: 0 = 0 &\text{(active)} &&\\
+\end{align*}
+
+Compute $s^1$:
+\begin{align*}
+  N &= \begin{bmatrix} \nabla(c_3), \nabla(c_5) \end{bmatrix} = \begin{bmatrix} 4 & 0 \\ 1 & -1\end{bmatrix} &&\\
+  \nabla (F) &= (2(x_1 - 2), 2(x_2 -2)) &&\\
+  g^{1} &= (-\frac{1}{2}, 0) &&\\
+  p^1 &= I - N(N^T N)^{-1} N^T = \begin{bmatrix}0 & 0 \\ 0 & 0 \end{bmatrix} &&\\
+  s^1 &= p^1 (-g^1) = \begin{bmatrix}0 \\ 0 \end{bmatrix}
+\end{align*}
+
+Check the KKT conditions:
+\begin{align*}
+  \nabla F(x) &= \sum \lambda_i \nabla c_i(x) &&\\
+  \begin{bmatrix} 2(x_1 - 2) \\ 2(x_2-2) \end{bmatrix} 
+  &= \lambda_3 \begin{bmatrix} 4 \\ 1 \end{bmatrix}
+  + \lambda_5 \begin{bmatrix} 0 \\ -1 \end{bmatrix} &&\\
+  \begin{bmatrix} -\frac{1}{2} \\ -4 \end{bmatrix}
+  &= \lambda_3 \begin{bmatrix} 4 \\ 1 \end{bmatrix}
+  + \lambda_5 \begin{bmatrix} 0 \\ -1 \end{bmatrix} &&\\
+  \implies& \lambda_3 = -\frac{1}{8}, \: \lambda_5 = \frac{31}{8} &&\\
+  \implies& \text{Drop } \nabla(c_3) \text{ from } N &&\\ 
+  \implies& N = \nabla(c_5) = \begin{bmatrix} 4 \\ 1 \end{bmatrix} &&\\
+  p^1 &= I - N(N^T N)^{-1} N^T = \begin{bmatrix}\frac{1}{17} & -\frac{4}{17} \\ -\frac{4}{17} & \frac{16}{17} \end{bmatrix} &&\\
+  s^1 &= p^1 (-g^1) = \begin{bmatrix} \frac{1}{34} \\ -\frac{2}{17} \end{bmatrix} &&\\
+  \text{Simplifying: } s^1 &= \begin{bmatrix} 1 \\ -4 \end{bmatrix} &&\\
+  x^2 &= x^1 + \alpha s^1 &&\\
+  &= \begin{bmatrix} \frac{7}{4} \\ 0 \end{bmatrix} + \alpha \begin{bmatrix} 1 \\ -4 \end{bmatrix}
+  = \begin{bmatrix} \frac{7}{4} + \alpha \\ -4 \alpha \end{bmatrix}
+\end{align*}
+
+Compute $\alpha$:
+\begin{align*}
+  &c_1: \frac{7}{4} - 7 \alpha \leq 5  &&\\
+  &c_2: 7 - 8 \alpha \leq 10 &&\\
+  &c_3: 7 = 7  &&\\
+  &c_4: -\frac{7}{4} -\alpha \leq 0  &&\\
+  &c_5: 4\alpha \leq 0  &&\\
+  &c_1 \implies \alpha \geq -\frac{13}{28} &&\\
+  &c_2 \implies \alpha \geq -\frac{3}{8} &&\\
+  % &c_3 \implies \alpha \leq 0 &&\\
+  &c_4 \implies \alpha \geq -\frac{7}{4} &&\\
+  &c_5 \implies \alpha \leq 0 &&\\
+  \implies& \alpha = -\frac{13}{28} \text{ is feasible} &&\\
+  &x^1 = \begin{bmatrix} \frac{11}{8} \\ \frac{3}{2} \end{bmatrix}.
+\end{align*}
+
+\underline{iter 3: $x^2=(\frac{11}{8}, \frac{3}{2})$:}
+
+Check the active constraints at $x^2$:
+\begin{align*}
+  &c_1: 4.375 \leq 5 &\text{(inactive)} &&\\
+  &c_2: 10 = 10 &\text{(active)} &&\\
+  &c_3: 7 = 7 &\text{(active)} &&\\
+  &c_4: -\frac{11}{8} \leq 0 &\text{(inactive)} &&\\
+  &c_5: \frac{3}{2} \leq 0 &\text{(inactive)}
+\end{align*}
+
+Compute $s^2$:
+\begin{align*}
+  N &= \begin{bmatrix} \nabla(c_2), \nabla(c_3) \end{bmatrix} = \begin{bmatrix} 4 & 4 \\ 3 & 1 \end{bmatrix} &&\\
+  \nabla (F) &= (2(x_1 - 2), 2(x_2 -2)) &&\\
+  g^{2} &= (-\frac{5}{4}, -1) &&\\
+  % p^2 &= I - N(N^T N)^{-1} N^T = \begin{bmatrix}0 & 0 \\ 0 & 0 \end{bmatrix} &&\\
+  % s^1 &= p^1 (-g^1) = \begin{bmatrix}0 \\ 0 \end{bmatrix}
+\end{align*}
+
+Check the KKT conditions:
+\begin{align*}
+  \nabla F(x) &= \sum \lambda_i \nabla c_i(x) &&\\
+  \begin{bmatrix} 2(x_1 - 2) \\ 2(x_2-2) \end{bmatrix} 
+  &= \lambda_2 \begin{bmatrix} 4 \\ 3 \end{bmatrix}
+  + \lambda_3 \begin{bmatrix} 4 \\ 1 \end{bmatrix} &&\\
+  \begin{bmatrix} -\frac{5}{4} \\ -1 \end{bmatrix}
+  &= \lambda_2 \begin{bmatrix} 4 \\ 3 \end{bmatrix}
+  + \lambda_3 \begin{bmatrix} 4 \\ 1 \end{bmatrix} &&\\
+  \implies& \lambda_2 = 0.34, \: \lambda_3 = -0.03 &&\\
+  \implies& \text{Drop } \nabla(c_3) \text{ from } N &&\\ 
+  \implies& N = \nabla(c_2) = \begin{bmatrix} 4 \\ 3 \end{bmatrix} &&\\
+  p^2 &= I - N(N^T N)^{-1} N^T = \begin{bmatrix}\frac{9}{25} & -\frac{12}{25} \\ -\frac{12}{25} & \frac{16}{25} \end{bmatrix} &&\\
+  s^2 &= p^1 (-g^1) = \begin{bmatrix} -\frac{3}{100} \\ \frac{4}{100} \end{bmatrix} &&\\
+  \text{Simplifying: } s^2 &= \begin{bmatrix} -3 \\ 4 \end{bmatrix} &&\\
+  x^3 &= x^2 + \alpha s^2 &&\\
+  &= \begin{bmatrix} \frac{11}{8} \\ \frac{3}{2} \end{bmatrix} + \alpha \begin{bmatrix} -3 \\ 4 \end{bmatrix}
+  = \begin{bmatrix} \frac{11}{8} - 3 \alpha \\ \frac{3}{2} + 4 \alpha \end{bmatrix}
+\end{align*}
+
+Compute $\alpha$:
+\begin{align*}
+  &c_1: \frac{35}{8} + 5 \alpha \leq 5  &&\\
+  &c_2: 10 = 10 &&\\
+  &c_3: 7 -8 \alpha \leq 7  &&\\
+  &c_4: -\frac{11}{8} + 3\alpha \leq 0  &&\\
+  &c_5: -\frac{3}{2} -4\alpha \leq 0  &&\\
+  &c_1 \implies \alpha \leq \frac{1}{8} &&\\
+  &c_3 \implies \alpha \geq 0 &&\\
+  &c_4 \implies \alpha \leq \frac{11}{24} &&\\
+  &c_5 \implies \alpha \geq -\frac{3}{8} &&\\
+  \implies& \alpha = \frac{1}{8} \text{ is feasible} &&\\
+  &x^3 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
+\end{align*}
+
+
+% comment123
+
+\underline{iter 4: $x^3=(1, 2)$:}
+
+Check the active constraints at $x^3$:
+\begin{align*}
+  &c_1: 5 = 5 &\text{(active)} &&\\
+  &c_2: 10 = 10 &\text{(active)} &&\\
+  &c_3: 6 \leq 7 &\text{(inactive)} &&\\
+  &c_4: -1 \leq 0 &\text{(inactive)} &&\\
+  &c_5: -2 \leq 0 &\text{(inactive)}
+\end{align*}
+
+% Compute $s^2$:
+% \begin{align*}
+%   N &= \begin{bmatrix} \nabla(c_2), \nabla(c_3) \end{bmatrix} = \begin{bmatrix} 4 & 4 \\ 3 & 1 \end{bmatrix} &&\\
+%   \nabla (F) &= (2(x_1 - 2), 2(x_2 -2)) &&\\
+%   g^{2} &= (-\frac{5}{4}, -1) &&\\
+%   % p^2 &= I - N(N^T N)^{-1} N^T = \begin{bmatrix}0 & 0 \\ 0 & 0 \end{bmatrix} &&\\
+%   % s^1 &= p^1 (-g^1) = \begin{bmatrix}0 \\ 0 \end{bmatrix}
+% \end{align*}
+
+Check the KKT conditions:
+\begin{align*}
+  \nabla F(x) &= \sum \lambda_i \nabla c_i(x) &&\\
+  \begin{bmatrix} 2(x_1 - 2) \\ 2(x_2-2) \end{bmatrix} 
+  &= \lambda_2 \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+  + \lambda_3 \begin{bmatrix} 4 \\ 3 \end{bmatrix} &&\\
+  \begin{bmatrix} -2 \\ 0 \end{bmatrix}
+  &= \lambda_2 \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+  + \lambda_3 \begin{bmatrix} 4 \\ 3 \end{bmatrix} &&\\
+  \implies& \lambda_1 = \frac{6}{5}, \: \lambda_2 = -\frac{4}{5} &&\\
+  \implies& \text{Drop } \nabla(c_2) \text{ from } N &&\\ 
+  \implies& N = \nabla(c_1) = \begin{bmatrix} 4 \\ 1 \end{bmatrix} &&\\
+  p^3 &= I - N(N^T N)^{-1} N^T = \begin{bmatrix}\frac{1}{17} & -\frac{4}{17} \\ -\frac{4}{17} & -\frac{1}{17} \end{bmatrix} &&\\
+  s^3 &= p^3 (-g^3) = \begin{bmatrix} \frac{2}{17} \\ -\frac{8}{17} \end{bmatrix} &&\\
+  \text{Simplifying: } s^3 &= \begin{bmatrix} 2 \\ -8 \end{bmatrix} &&\\
+  x^4 &= x^3 + \alpha s^3 &&\\
+  &= \begin{bmatrix} 1 \\ 2 \end{bmatrix} + \alpha \begin{bmatrix} 2 \\ -8 \end{bmatrix}
+  = \begin{bmatrix} 1 + 2 \alpha \\ 2 - 8 \alpha \end{bmatrix}
+\end{align*}
+
+Compute $\alpha$:
+\begin{align*}
+  &c_1: 5 - 14 \alpha \leq 5  &&\\
+  &c_2: 10 -16 \alpha = 10 &&\\
+  &c_3: 6  \leq 7  &&\\
+  &c_4: -1 - 2 \alpha \leq 0  &&\\
+  &c_5: -2 + 8 \alpha \leq 0  &&\\
+  &c_1, c_2 \implies \alpha \geq 0 &&\\
+  &c_4 \implies \alpha \geq -\frac{1}{2} &&\\
+  &c_5 \implies \alpha \geq -\frac{1}{4} &&\\
+  \implies& \alpha = 0 \text{ is feasible} &&\\
+  &x^* = x^4 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
+\end{align*}
+\newpage
+
+\section*{4.}
+Use (i) logarithmic barrier, (ii) inverse barrier to minimize:
+\begin{align*}
+  2x_1x_2 + (x_2+1)^2
+\end{align*}
+
+such that:
+\begin{align*}
+  x_1 &\geq 0 &&\\
+  x_2 &\geq 0
+\end{align*}
+
+Let the penalty levels be $r = 1.0$ and $0.1$ and extrapolate to $r \rightarrow 0$. 
+
+Use calculus to find the minimum in each penalty level.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+First, we amend the objective function by adding the logarithmic barrier:
+\begin{align*}
+  B(x,r) &= 2x_1x_2 + (x_2 + 1)^2 - r \ln{x_1} - r \ln(x_2 - 1).
+\end{align*}
+
+Using calculus, we compute the gradient, set it zero, and solve for $x_1$ and $x_2$:
+\begin{align*}
+  B(x,r)_{x_1} &= 2x_2 - \frac{r}{x_1} = 0 &&\\
+  B(x,r)_{x_2} &= 2x_1 - + 2(x_2 + 1) - \frac{r}{x_2 - 1} = 0.
+\end{align*}
+
+We solve the problem at different penalty levels.
+\newline
+
+\underline{penalty level $r = 1.0$}
+\newline
+
+\begin{align}
+  B(x,r)_{x_1} &= 2x_2 - \frac{1}{x_1} = 0 \nonumber &&\\
+  B(x,r)_{x_2} &= 2x_1 - + 2(x_2 + 1) - \frac{1}{x_2 - 1} = 0 \nonumber &&\\
+  \implies& x_1 = 0.42 , \quad x_2 = 1.20 \label{4.1.1}
+\end{align}
+
+\underline{penalty level $r = 0.1$}
+\newline
+
+\begin{align}
+  B(x,r)_{x_1} &= 2x_2 - \frac{0.1}{x_1} = 0 \nonumber &&\\
+  B(x,r)_{x_2} &= 2x_1 - + 2(x_2 + 1) - \frac{0.1}{x_2 - 1} = 0 \nonumber &&\\
+  \implies& x_1 = 0.05 , \quad x_2 = 1.02 \label{4.1.2}
+\end{align}
+
+Next, with the values at the 2 different r-levels, we can fit a linear model.
+\begin{align}
+  x_1 = a_1 r + b_1 \label{4.1.3} &&\\
+  x_2 = a_2 r + b_2 \label{4.1.4}
+\end{align}
+
+solving \eqref{4.1.1}, \eqref{4.1.2}, \eqref{4.1.3}, \eqref{4.1.4} simultaneously, we obtain:
+\begin{align*}
+  a_1 &= 0.41 &&\\
+  b_1 &= 0.01 &&\\
+  a_2 &= 0.19 &&\\
+  b_2 &= 1.01
+\end{align*} 
+
+$\implies$
+\begin{align*}
+  x_1 &= 0.41r + 0.01 &&\\
+  x_2 &= 0.19r + 1.01
+\end{align*}
+
+Finally, we extrapolate to $r = 0$.
+\begin{align*}
+  x_1 &= 0.01 &&\\
+  x_2 &= 1.01 &&\\
+  \implies& x^* = (0.01, 1.01).
+\end{align*}
+\newpage
+
+\section*{5.}
+Use quadratic exterior penalty to minimize:
+\begin{align*}
+  F(x) = 2x_1x_2 + (x_1 + 1)^2
+\end{align*}
+
+such that:
+\begin{align*}
+  x_1 &\geq 1 &&\\
+  x_2 &\geq 0
+\end{align*}
+
+Let the penalty levels be $r = 0.1$ and $0.01$ and extrapolate to $r \rightarrow 0$. 
+
+Use calculus to find the minimum in each penalty level.
+
+Start at $x_1 = 1$, $x_2 = 0$.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+First, we amend the objective function by adding the quadratic penalties:
+
+\begin{align*}
+  P(x,r) 
+  &= 
+  2x_1x_2 
+  + (x_1 + 1)^2 
+  + \frac{1}{r} \left( \min(0,\: x_1 -1) \right)^2
+  + \frac{1}{r} \left( \min(0,\: x_2) \right)^2
+\end{align*}
+
+Using calculus, we compute the gradient, set it zero, and solve for $x_1$ and $x_2$:
+\begin{align}
+  P(x,r)_{x_1} &= 2x_2 + 2(x_1 + 1) + \frac{2}{r} \min(0, \: x_1 - 1) = 0 \label{5.1} &&\\
+  P(x,r)_{x_2} &= 2x_1 + \frac{2}{r} \min(0, \: x_2)  = 0. \label{5.2}
+\end{align}
+
+\begin{align*}
+  &\text{Assume } \min(0, \: x_2)  = 0 &&\\
+  &\implies P(x,r)_{x_2} = 2x_1 = 0 &&\\
+  &\implies x_1 = 0 \quad \text{(Infeasible.)} &&\\
+  &\implies \min(0, \: x_2)  = x_2 &&\\
+  &\implies P(x,r)_{x_2} = 2x_1 + \frac{2}{r}x_2 = 0 &&\\
+  &\implies x_2 = -r x_1.
+\end{align*}
+
+\begin{align*}
+  &\text{Assume } \min(0, \: x_1 - 1) = 0 &&\\
+  &\implies P(x,r)_{x_1} = 2x_2 + 2(x_1 + 1) = 0 &&\\
+  &\implies 2(-rx_1) + 2(x_1 + 1) = 0 &&\\
+  &\implies x_1 = \frac{1}{r-1} &&\\
+  &\implies (0 \leq r \leq 1 \implies x_1 < 0 \quad \text(Infeasible)) &&\\
+  &\implies \min(0, \: x_1 - 1) = x_1 - 1 &&\\
+  &\implies P(x,r)_{x_1} = 2x_2 + 2(x_1 + 1) + \frac{2}{r} (x_1 - 1) = 0 &&\\
+  &\implies 2(-rx_1) + 2(x_1 + 1) + \frac{2}{r} (x_1 - 1) = 0 &&\\
+  &\implies x_1 = \frac{r-1}{r^2-r-1} &&\\
+  &\implies x_2 = \frac{-r^2+r}{r^2-r-1}.
+\end{align*}
+
+We solve the problem at different penalty levels.
+\newline
+
+\underline{penalty level $r = 0.1$}
+
+\begin{align}
+  x_1 &= \frac{0.1 - 1}{0.1^2 - 0.1 - 1} = 0.83 \label{5.1} &&\\
+  x_2 &= \frac{-0.1^2 + 0.1}{0.1^2 - 0.1 - 1} = -0.083 \label{5.2}.
+\end{align}
+
+\underline{penalty level $r = 0.01$}
+
+\begin{align}
+  x_1 &= \frac{0.01 - 1}{0.01^2 - 0.01 - 1} = 0.98 \label{5.3} &&\\
+  x_2 &= \frac{-0.01^2 + 0.01}{0.01^2 - 0.01 - 1} = -0.098 \label{5.4}.
+\end{align}
+
+Next, with the values at the 2 different r-levels, we can fit a linear model.
+\begin{align}
+  x_1 = a_1 r + b_1 \label{5.5} &&\\
+  x_2 = a_2 r + b_2 \label{5.6}
+\end{align}
+
+solving \eqref{5.1}, \eqref{5.2}, \eqref{5.3}, \eqref{5.4} , \eqref{5.5}, \eqref{5.6} simultaneously, we obtain:
+\begin{align*}
+  a_1 &= -1.72 &&\\
+  b_1 &= 1.00 &&\\
+  a_2 &= -0.81 &&\\
+  b_2 &= -0.002
+\end{align*} 
+
+$\implies$
+\begin{align*}
+  x_1 &= -1.72r + 1.00 &&\\
+  x_2 &= -0.81r -0.002
+\end{align*}
+
+Finally, we extrapolate to $r = 0$.
+\begin{align*}
+  x_1 &= 1.00 &&\\
+  x_2 &= -0.002 &&\\
+  \implies& x^* = (1.00, -0.002).
+\end{align*}
+\newpage
+
+\section*{6.}
+Using the least $p^{th}$ objective, find the minimax optimum for
+\begin{align*}
+  F_1 &= 4 - 2x &&\\
+  F_2 &= 1 + 2x^2 &&\\
+  F_3 &= 2x - 1.
+\end{align*}
+
+Use $p=2$, and $p=4$ and calculus to find the minimum for each least pth objective and extrapolate to $p \rightarrow \infty$.
+
+Sketch the problem to find the exact solution and compare solutions.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+First, we form the objective function as a function of $p$:
+\begin{align*}
+  F(x, p) = (4 - 2x)^p + (1 + 2x^2)^p + (2x - 1)^p.
+\end{align*}
+
+Next, we compute the derivative as a function of $p$:
+\begin{align*}
+  F(x, p)_x = -2p(4 - 2x)^{p-1} + 4px(1 + 2x^2)^{p-1} + 2p(2x - 1)^{p-1}.
+\end{align*}
+
+\underline{$p=2$}
+The derivative becomes:
+\begin{align*}
+  F(x, p)_x &= -2(2)(4 - 2x)^{2-1} + 4(2)x(1 + 2x^2)^{2-1} + 2(2)(2x - 1)^{2-1} &&\\
+  &= 16x^3 + 8x + 12
+\end{align*}
+
+Setting the derivative to zero and computing $x^*$:
+\begin{align}
+  F(x, p)_x &= 16x^3 + 24x - 20 = 0 \nonumber &&\\
+  \implies& x = 0.65. \label{6.1}
+\end{align}
+
+\underline{$p=4$}
+The derivative becomes:
+\begin{align}
+  F(x, p)_x &= -2(4)(4 - 2x)^{4-1} + 4(4)x(1 + 2x^2)^{4-1} + 2(4)(2x - 1)^{4-1} \nonumber &&\\
+  &= 128x^7 + 192x^5 + 224x^3 - 480x^2 + 832x - 520 \label{6.2}
+\end{align}
+
+Setting the derivative to zero and computing $x^*$:
+\begin{align}
+  F(x, p)_x &= 128x^7 + 192x^5 + 224x^3 - 480x^2 + 832x - 520 = 0 \nonumber &&\\
+  \implies& x = 0.76. \label{6.3}
+\end{align}
+
+Next, with the values at the 2 different p-levels, we can fit a model:
+\begin{align}
+  x = a + b \frac{1}{p} \label{6.4}
+\end{align}
+
+solving \eqref{6.1}, \eqref{6.2}, \eqref{6.3}, \eqref{6.4} simultaneously, we obtain:
+\begin{align*}
+  a &= 0.87 &&\\
+  b &= -0.44
+\end{align*} 
+
+$\implies$
+\begin{align*}
+  x &= 0.87 - 0.44 \frac{1}{p}
+\end{align*}
+
+Finally, we extrapolate to $r = 0$.
+\begin{align*}
+  x &= 0.87 &&\\
+  \implies& x^* = 0.87 &&\\ 
+  \implies& F_1(x^*) = 2.26, \quad F_2(x^*) = 2.51, \quad F_3(x^*) = 0.74 &&\\
+  \implies& F_{\max}(x^*) = 2.51.
+\end{align*}
+
+\end{document}
