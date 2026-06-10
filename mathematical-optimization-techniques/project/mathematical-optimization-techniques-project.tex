@@ -1,0 +1,223 @@
+\documentclass{article}
+\usepackage[a4paper, margin=0.75in]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{matlab-prettifier}
+\allowdisplaybreaks
+\author{Mostafa Hassanein}
+\title{
+  MTH-645 Optimization Techniques \\
+  Project: Transportation Problem}
+\date{10 Jun 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{1}
+
+We begin by formulating the problem as a minimization problem.
+\newline
+
+\textbf{\underline{Decision Variables:}}
+\begin{align*}
+  \alpha_B: 
+  \text{The number of items delivered by train $\alpha$ to station B.} &&\\
+  \beta_B:
+  \text{The number of items delivered by train $\beta$ to station B.} &&\\
+  \beta_C:
+  \text{The number of items delivered by train $\beta$ to station C.} &&\\
+  \gamma_B:
+  \text{The number of items delivered by train $\gamma$ to station B.} &&\\
+  \gamma_C: 
+  \text{The number of items delivered by train $\gamma$ to station C.} &&\\
+  \gamma_D:
+  \text{The number of items delivered by train $\gamma$ to station D.}
+\end{align*}
+
+\textbf{\underline{Formulation:}}
+\begin{align*}
+  \text{Minimize: }
+  &F = 
+  10 \alpha_B
+  +
+  8 (\beta_B + \beta_C) + 0.02 \beta_B^2
+  +
+  7 (\gamma_B + \gamma_C + \gamma_D) + 0.02 \left(\gamma_B^2 + \gamma_C^2\right) &&\\
+  \text{Such that: }
+  &c_1: \alpha_B + \beta_B + \gamma_B = 200 &&\\
+  &c_2: \beta_C + \gamma_C = 500 &&\\
+  &c_3: \gamma_D = 300 &&\\
+  &c_4: \alpha_B \leq 200 &&\\
+  &c_5: \beta_B + \beta_C \leq 500 &&\\
+  &c_6: \gamma_B + \gamma_C + \gamma_D \leq 450 &&\\
+  &c_7-c_{12}: \alpha_B, \beta_B, \beta_C, \gamma_B, \gamma_C, \gamma_D \geq 0
+\end{align*}
+
+The objective function $F$ is quadratic.
+
+$c_1$, $c_2$, $c_3$ are equality constraints.
+
+$c_4$-$c_{12}$ are non-equality constraints.
+
+The constraints are linear.
+
+Therefore, the problem is a quadratic programming problem.
+\newline
+
+\underline{We use Matlab's $quadprog$ solver.}
+
+According to the docs, we have to put the problem in the following form (the standard quadratic form):
+\begin{figure}[h]
+    \centering
+    \includegraphics{./matlab-quadprog.png}
+\end{figure}
+
+$\implies$:
+\begin{align*}
+  x = \begin{bmatrix}
+    \alpha_B \\
+    \beta_B \\
+    \beta_C \\
+    \gamma_B \\
+    \gamma_C \\
+    \gamma_D
+  \end{bmatrix}
+\end{align*}
+
+The quadratic terms of $F$ are given by the Hessian matrix $H$:
+\begin{align*}
+  H = \begin{bmatrix}
+    0 & 0    & 0 & 0    & 0    & 0 \\
+    0 & 0.04 & 0 & 0    & 0    & 0 \\
+    0 & 0    & 0 & 0    & 0    & 0 \\
+    0 & 0    & 0 & 0.04 & 0    & 0 \\
+    0 & 0    & 0 & 0    & 0.04 & 0 \\
+    0 & 0    & 0 & 0    & 0    & 0
+  \end{bmatrix}
+\end{align*}
+
+and the linear terms of $F$ are given by $f$:
+\begin{align*}
+  f = \begin{bmatrix}
+    10 \\
+    8 \\
+    8 \\
+    7 \\
+    7 \\
+    7
+  \end{bmatrix}
+\end{align*}
+
+The equality constraints are given by:
+\begin{align*}
+  A_{eq} &= \begin{bmatrix}
+    1 & 1 & 0 & 1 & 0 & 0 \\ % alpha_B + beta_B + gamma_B = 200
+    0 & 0 & 1 & 0 & 1 & 0 \\ % beta_C + gamma_C = 500
+    0 & 0 & 0 & 0 & 0 & 1 % gamma_D = 300
+  \end{bmatrix} &&\\
+  b_{eq} &= \begin{bmatrix}
+    200 \\
+    500 \\
+    300
+  \end{bmatrix}
+\end{align*}
+
+The inequality constraints are given by:
+\begin{align*}
+  A &= \begin{bmatrix}
+    1 & 0 & 0 & 0 & 0 & 0 \\ % alpha_B <= 200
+    0 & 1 & 1 & 0 & 0 & 0 \\ % beta_B + beta_C <= 500
+    0 & 0 & 0 & 1 & 1 & 1 \\ % gamma_B + gamma_C + gamma_D <= 450
+  \end{bmatrix} &&\\
+  b &= \begin{bmatrix}
+    200 \\
+    500 \\
+    450
+  \end{bmatrix}
+\end{align*}
+
+
+Finally, we write the Matlab script using the $quadprog$ solver (presented on the next page).
+\newpage
+
+\begin{center}
+  \textbf{\underline{Matlab Script:}}
+\end{center}
+
+\begin{lstlisting}[style=Matlab-editor, basicstyle=\ttfamily\small]
+    % Transport Optimization (Quadratic Programming Problem)
+
+    % Decision variable ordering:
+    % x = [alpha_B; beta_B; beta_C; gamma_B; gamma_C; gamma_D];
+
+    % Hessian matrix (quadratic terms)
+    H = diag([0, 0.04, 0, 0.04, 0.04, 0]);
+
+    % Linear term
+    f = [10;
+        8;
+        8;
+        7;
+        7;
+        7];
+
+    % Inequality constraints A*x <= b
+    A = [1 0 0 0 0 0;      % alpha_B <= 200
+        0 1 1 0 0 0;      % beta_B + beta_C <= 500
+        0 0 0 1 1 1];     % gamma_B + gamma_C + gamma_D <= 450
+
+    b = [200;
+        500;
+        450];
+
+    % Equality constraints Aeq*x = beq
+    Aeq = [1 1 0 1 0 0;    % alpha_B + beta_B + gamma_B = 200
+          0 0 1 0 1 0;     % beta_C + gamma_C           = 500
+          0 0 0 0 0 1];    % gamma_D                    = 300
+
+    beq = [200;
+          500;
+          300];
+
+    % Bounds (non-negativity)
+    lb = zeros(6,1);
+    ub = [200; inf; inf; inf; inf; inf];
+
+    % Solve using quadprog
+    options = optimoptions('quadprog','Display','iter');
+
+    [x, Fval, exitflag, output] = quadprog(H, f, A, b, Aeq, beq, lb, ub, [], options);
+
+    % Display results
+    disp('Optimal solution:');
+    disp(x);
+
+    disp('Optimal objective value:');
+    disp(Fval);
+\end{lstlisting}
+
+\begin{center}
+  \noindent\rule{8cm}{0.4pt}
+\end{center}
+
+\begin{center}
+  \textbf{\underbar{Solution:}}
+\end{center}
+
+\begin{align*}
+  \text{Optimal Point: }x^* &= \begin{bmatrix}
+    87.5 \\
+    37.5 \\
+    462.5 \\
+    75 \\
+    37.5 \\
+    300
+  \end{bmatrix} &&\\
+  \text{Optimal Cost: } F^* &= 7931.3.
+\end{align*}      
+
+\end{document}
