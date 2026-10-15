@@ -1,0 +1,258 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{indentfirst}
+\author{Mostafa Hassanein}
+\title{
+  MTH-691 Advanced Topics in Mathematics \\
+  Assignment (1): Linear Algebra}
+\date{15 October 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{1}
+
+\subsection*{a.}
+
+To find the first vector $u$, take $b=1, c=0$:
+\begin{align*}
+  u = \begin{bmatrix}
+    2 \\
+    -1 \\
+    0
+  \end{bmatrix}
+\end{align*}
+
+To find the second vector $v$, take $b=0, c=1$:
+\begin{align*}
+  v = \begin{bmatrix}
+    3 \\
+    0 \\
+    2
+  \end{bmatrix}
+\end{align*}
+
+\subsection*{b.}
+To show that $u$ and $v$ span $W$, we take their linear combination and show it matches the definition of $W$:
+\begin{align*}
+  w 
+  &= bu + cv \\
+  &= 
+  \begin{bmatrix}
+    2b \\
+    -b \\
+    0
+  \end{bmatrix}
+  +
+  \begin{bmatrix}
+    3c \\
+    0 \\
+    2c
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    2b+3c \\
+    -b \\
+    2c
+  \end{bmatrix}.
+\end{align*}
+
+
+\subsection*{c.}
+Since $W$ is not merely a subset of $R^3$, but rather is the span of 2 vectors in $R^3$, $u$ and $v$, then that implies that $W$ is a subspace of $R^3$.
+\newpage
+
+\section*{4}
+To determine if $y$ is in the column space of $A$, we attempt to find an $x$ such that: $Ax = y$.
+\newline
+
+We apply Gauss-Jordan eliminaton to the augmented matrix:
+\begin{align*}
+  &\begin{bmatrix}
+    3  & -5 & 9  & \bigm| & -4 \\
+    8  & 7  & -6 & \bigm| & -8 \\
+    -5 & -8 & 3  & \bigm| & 6 \\
+    2  & -2 & -9 & \bigm| & -5
+  \end{bmatrix}
+\end{align*}
+
+Using wolframalpha, the final row-reduced form is:
+\begin{align*}
+  &\begin{bmatrix}
+    1 & 0 & 0 & \bigm| & -\frac{1}{5} \\
+    0 & 1 & 0 & \bigm| & -\frac{2}{5} \\
+    0 & 0 & 1 & \bigm| & \frac{3}{5} \\
+    0 & 0 & 0 & \bigm| & 0
+  \end{bmatrix} \\
+  \implies& x = \begin{bmatrix}
+  -\frac{1}{5} \\
+  -\frac{2}{5} \\
+  \frac{3}{5}
+\end{bmatrix} \\
+\implies& y \text{ is in the column space of } A.
+\end{align*}
+\newpage
+
+\section*{8.}
+To determine if $w$ is in the column space of $A$, we attempt to solve $Ax = w$.
+
+By eyeballing,
+$x = \begin{bmatrix}
+  1 \\
+  1
+\end{bmatrix}$
+ works.
+
+ Therefore, $w$ is in the column space of $A$.
+ \newpage
+
+ \section*{11.}
+ To find the line of intersection of the 2 subspaces $H$ and $K$, it suffices to find a vector that lies in both subspaces.
+
+ Let $h \in H$ and $k \in K$, then the equation defining the line of intersection is given by:
+ \begin{align*}
+  &h = k \\
+  \implies&c_1 v_1 + c_2 v_2 = c_3 v_3 + c_3 v_4 \\
+  \implies&c_1 v_1 + c_2 v_2 - c_3 v_3 - c_3 v_4 = 0 \\
+  \implies&\begin{bmatrix}
+    v_1 & v_2 & v_3 & v4
+  \end{bmatrix}
+  \begin{bmatrix}
+    c_1  \\
+    c_2  \\
+    -c_3 \\
+    -c_4
+  \end{bmatrix}
+  = 0 \\
+  \implies& \begin{bmatrix}
+    5 & 1 & 2 & 0 \\
+    3 & 3 & -1 & -12 \\
+    8 & 4 & 5 & -28
+  \end{bmatrix}
+  \begin{bmatrix}
+    c_1  \\
+    c_2  \\
+    -c_3 \\
+    -c_4
+  \end{bmatrix}
+  = 0.
+ \end{align*}
+
+Applying Gauss-Jordan elimination on the matrix, we get:
+\begin{align*} 
+  &\begin{bmatrix}
+    1 & 0 & 0 & \frac{10}{3} & \bigm| & 0 \\
+    0 & 1 & 0 & -\frac{26}{3} & \bigm| & 0 \\
+    0 & 0 & 1 & -4 & \bigm| & 0
+  \end{bmatrix} \\
+  \implies&
+  x = \begin{bmatrix}
+    -\frac{10}{4} \\
+    \frac{26}{3} \\
+    4 \\
+    1
+  \end{bmatrix} x_4 \\
+  \implies& h = - \frac{10}{4} x_4 v_1 + \frac{26}{3} x_4 v_2 \\
+  &= \begin{bmatrix}
+    -\frac{50}{4} \\
+    \frac{30}{4} \\
+    20
+  \end{bmatrix} x_4
+  +
+  \begin{bmatrix}
+    \frac{26}{3} \\
+    26 \\
+    \frac{104}{3}
+  \end{bmatrix} x_4
+  =
+  \begin{bmatrix}
+    -\frac{46}{12} \\
+    \frac{134}{4} \\
+    \frac{164}{3}
+  \end{bmatrix} x_4 \\
+\implies& h =
+\begin{bmatrix}
+  -46 \\
+  402 \\
+  656
+\end{bmatrix} k, \qquad \text{where } k \text{ is any scalar.}
+\end{align*}
+\newpage
+
+\section*{15.}
+To compute the least-squares solution, we solve the following equation for $x$:
+\begin{align*}
+  A^T A \hat{x} = A^T b
+\end{align*}
+
+We'll use wolframalpha to quickly compute these matrices:
+\begin{align*}
+  A^T &= \begin{bmatrix}
+    1 & 1 & 1 & 1 \\
+    3 & 1 & 1 & 3 \\
+    5 & 0 & 2 & 3
+  \end{bmatrix} \\
+  A^T A &= \begin{bmatrix}
+    4 & 8 & 10 \\
+    8 & 20 & 26 \\
+    10 & 26 & 38
+  \end{bmatrix}
+\end{align*}
+
+By eyeballing the matrix, the columns are linearly independent. Therefore, the matrix $A^T A$ is invertible, so we compute its inverse:
+\begin{align*}
+  (A^T A)^{-1} &= 
+  \frac{1}{16} 
+  \begin{bmatrix}
+    21 & -11 & 2 \\
+    -11 & 13 & -6 \\
+    2 & -6 & 4  
+  \end{bmatrix} 
+\end{align*}
+
+Finally, with the help of the inverse, we compute $\hat{x}$ directly:
+\begin{align*}
+  \hat{x} 
+  &= \bigl[(A^T A)^{-1} A^T \bigr] b \\
+  &= \frac{1}{8} \begin{bmatrix}
+    -1 & 5 & 7 & -3 \\
+    -1 & 1 & -5 & 5 \\
+    2 & -2 & 2 & -2
+  \end{bmatrix}
+  \begin{bmatrix}
+    -1 \\
+    2 \\
+    1 \\
+    6
+  \end{bmatrix} = \begin{bmatrix}
+    0 \\
+    \frac{7}{2} \\
+    -2
+  \end{bmatrix}.
+\end{align*}
+\newpage
+
+\section*{20.}
+We make use of the fact that the the columns of $A$ are linearly independent.
+\newline
+
+Since the columns of $A$ are linearly independent, then the columns of the matrix $A^T A$ are also linearly independent.
+\newline
+
+Since the columns of the matrix $A^T A$ are linearly independent, then it is invertible: $\bigl[A^T A\bigr]^{-1}$ exists.
+\newline
+
+The least-squares solution will then be given by the formula:
+\begin{align*}
+  \hat{x} = \bigl[A^T A\bigr]^{-1} A^T b
+\end{align*}
+
+Finally $\hat{b}$ will be given by:
+\begin{align*}
+  \hat{b} = A \hat{x} = A \bigl[A^T A\bigr]^{-1} A^T b.
+\end{align*}
+
+\end{document}
