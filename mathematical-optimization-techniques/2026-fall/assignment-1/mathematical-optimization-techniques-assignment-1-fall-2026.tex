@@ -1,0 +1,673 @@
+\documentclass{article}
+\usepackage[a4paper, margin=0.75in]{geometry}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\author{Mostafa Hassanein}
+\title{
+  MTH-645 Optimization Techniques \\
+  Assignment (1)}
+\date{26 October 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{1}
+It is required to find the minimum of the unimodal function $F(x,y) = 15 e^{1-x} + 2e^{y}$ along the segment joining the two points $(2, 1)$ and $(6, 4)$ within an interval of length $0.1$. Use both Fibonacci search and Golden section methods to locate the minimum.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\subsection*{a. \underline{Fibonacci Search}}
+
+\begin{align*}
+ L_0 &= \sqrt{(6-2)^2 + (4-1)^2} = \sqrt{25} = 5. &&\\
+ L_n &= 0.1. &&\\
+ reduction (r) &= L_0 / L_n = 5/0.1 = 50. &&\\
+ Fib_n &\geq r = 50 \implies Fib_n = 55. &&\\
+ \text{Fibonacci Sequence}&: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55 &&\\
+ n &= 9.
+\end{align*}
+
+$x_1$ and $x_2$ are given by the equations:
+\begin{align*}
+  x_1 &= a + \frac{F_{n-2}}{F_{n}} (b-a) &&\\
+  x_2 &= b - \frac{F_{n-2}}{F_{n}} (b-a) = a + \frac{F_{n-1}}{F_{n}} (b-a).
+\end{align*}
+
+\textbf{\underline{Iterations:}}
+\newline
+
+\begin{tabular}{ |c|c|c|c|c|c|c|c| }
+\hline
+iteration & a & $x_1$ & $x_2$ & b & $f(x_1)$ & comp & $f(x_2)$ \\ 
+\hline 
+1 & (2,1) & (3.53, 2.15)  & (4.47, 2.85)  & (6,4) & 18.36 & $<$ & 35.04 \\
+\hline
+2 & (2,1) & (2.94, 1.71)  & (3.53, 2.15)  & (4.47, 2.85) & 13.21 & $<$ & 18.36 \\
+\hline
+3 & (2,1) & (2.58, 1.44)  & (2.94, 1.71)  & (3.53, 2.15) & 11.53 & $<$ & 13.21 \\
+\hline
+4 & (2,1) & (2.36, 1.27)  & (2.58, 1.44)  & (2.94, 1.71) & 10.97 & $<$ & 11.53 \\
+\hline
+5 & (2,1) & (2.22, 1.17)  & (2.36, 1.27)  & (2.58, 1.44) & 10.87 & $<$ & 10.97 \\
+\hline
+6 & (2,1) & (2.14, 1.11)  & (2.22, 1.17)  & (2.36, 1.27) & 10.866 & $<$ & 10.872 \\
+\hline
+7 & (2,1) & (2.07, 1.06)  & (2.14, 1.11)  & (2.22, 1.17) & 10.918 & $>$ & 10.866 \\
+\hline
+8 & (2.07, 1.06) & (2.14, 1.11)  & (2.15, 1.12)  & (2.22, 1.17) & 10.866 & $<$ & 10.879 \\
+\hline
+\end{tabular}
+\newline
+
+\begin{align*}
+  x^* = midpoint(a,b) = (2.15, 1.12).
+\end{align*}
+
+Graphical check (using a contour plot):
+Comment: Force the image to fit in the remaining page width.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./assignment-1-problem-1-contour-plot.png}
+\end{figure}
+
+\newpage
+
+\subsection*{b. \underline{Golden Section Method}}
+First, let's compute the required number of iterations:
+\begin{align*}
+  &(0.618)^n = \frac{1}{50} &&\\
+  \implies& n\ln(0.618) = \ln(\frac{1}{50}) &&\\
+  \implies& n = 8.13 &&\\
+  \implies& n = 9.
+\end{align*}
+
+$x_1$ and $x_2$ are given by the equations:
+\begin{align*}
+  x_1 &= a + 0.382 (b-x) &&\\
+  x_2 &= a + 0.618 (b-x)
+\end{align*}
+
+\textbf{\underline{Iterations:}}
+\newline
+
+\begin{tabular}{ |c|c|c|c|c|c|c|c| }
+\hline
+iteration & a & $x_1$ & $x_2$ & b & $f(x_1)$ & comp & $f(x_2)$ \\ 
+\hline 
+1 &	(2.00, 1.00) &	(3.53, 2.15)	& (4.47, 2.85)	& (6.00, 4.00)	& 18.36	& $<$ &	35.04 \\
+\hline 
+2 &	(2.00, 1.00) &	(2.94, 1.71)	& (3.53, 2.15)	& (4.47, 2.85)	& 13.21	& $<$ &	18.36 \\
+\hline 
+3 &	(2.00, 1.00) &	(2.58, 1.44)	& (2.94, 1.71)	& (3.53, 2.15)	& 11.53	& $<$ &	13.21 \\
+\hline 
+4 &	(2.00, 1.00) &	(2.36, 1.27)	& (2.58, 1.44)	& (2.94, 1.71)	& 10.97	& $<$ &	11.53 \\
+\hline 
+5 &	(2.00, 1.00) &	(2.22, 1.17)	& (2.36, 1.27)	& (2.58, 1.44)	& 10.87	& $<$ &	10.97 \\
+\hline 
+6 &	(2.00, 1.00) &	(2.14, 1.10)	& (2.22, 1.17)	& (2.36, 1.27)	& 10.81	& $<$ &	10.87 \\
+\hline 
+7 &	(2.00, 1.00) &	(2.08, 1.06)	& (2.14, 1.10)	& (2.22, 1.17)	& 10.87	& $>$ &	10.81 \\
+\hline 
+8 &	(2.08, 1.06) &	(2.14, 1.10)	& (2.17, 1.13)	& (2.22, 1.17)	& 10.81	& $<$ &	10.85 \\
+\hline 
+9 &	(2.08, 1.06) &	(2.11, 1.09)	& (2.14, 1.10)	& (2.17, 1.13)	& 10.89	& $>$ &	10.81 \\
+\hline 
+\end{tabular}
+\newline
+
+
+\begin{align*}
+  x^* = midpoint(a,b) = (2.13, 1.10)
+\end{align*}
+
+\newpage
+
+\section*{2.}
+It is required to find the minimum of the unimodal function $F =  2x^2 - \ln{(x)}$ within the interval $(0, 1)$. Use the method which requires the minimum number of function evaluations to locate the maximum in an interval of length $0.05$.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+The \textbf{Fibonacci search} method is the method that requires the minimum number of function evaluations. So we use it for the solution.
+
+\begin{align*}
+ L_0 &= 1. &&\\
+ L_n &= 2* \epsilon = 2 * 0.05 = 0.1. &&\\
+ reduction (r) &= L_0 / L_n = 1/0.1 = 10. &&\\
+ Fib_n &\geq r = 10 \implies Fib_n = 13. &&\\
+ \text{Fibonacci Sequence}&: 1, 1, 2, 3, 5, 8, 13 &&\\
+ n &= 7.
+\end{align*}
+
+$x_1$ and $x_2$ are given by the equations:
+\begin{align*}
+  x_1 &= a + \frac{F_{n-2}}{F_{n}} (b-a) &&\\
+  x_2 &= b - \frac{F_{n-2}}{F_{n}} (b-a) = a + \frac{F_{n-1}}{F_{n}} (b-a).
+\end{align*}
+
+\textbf{\underline{Iterations:}}
+\newline
+
+\begin{tabular}{ |c|c|c|c|c|c|c|c| }
+\hline
+iteration & a & $x_1$ & $x_2$ & b & $f(x_1)$ & comp & $f(x_2)$ \\ 
+\hline 
+1	& 0.00	& 0.3846	& 0.6154 &	1.00	& 1.251 &	$>$	& 1.243 \\
+\hline
+2	& 0.3846	& 0.6154	& 0.769 &	1.00	& 1.243 &	$<$	& 1.445 \\
+\hline
+3	& 0.3846	& 0.538	& 0.6154 &	0.769	& 1.199 &	$<$	& 1.243 \\
+\hline
+4	& 0.3846	& 0.462	& 0.538 &	0.6154	& 1.199 &	$>$	& 1.198 \\
+\hline
+5	& 0.462	& 0.538	& 0.538 &	0.6154	& 1.198 &	$>$	& 1.198 \\
+\hline
+\end{tabular}
+\newline
+
+\begin{align*}
+  x^* = midpoint(a,b) = 0.538
+\end{align*}
+
+\newpage
+
+\section*{3.}
+a. Use Fibonacci search to find the point of minimum energy $E = 14x^2 + y^2 + z^2 - 4xy - 6xz - 3x$ along the segment joining the two points $(0, 2, 4)$ and $(2, 5, 8)$ with an error $\epsilon \leq 0.05$.
+\newline
+
+\noindent
+b. Comment on the relation between the gradient at the point of minimum and the segment direction.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\subsection*{a.}
+
+\begin{align*}
+ \vec{L_0} &= (2-0, 5-2, 8-4) = (2,3,4). &&\\
+ L_0 &= \sqrt{(2-0)^2 + (5-2)^2 + (8-4)^2} = 5.39. &&\\
+ L_n &= 2* \epsilon = 2* 0.05 = 0.1. &&\\
+ reduction (r) &= L_0 / L_n = 5.39/0.1 = 53.9. &&\\
+ Fib_n &\geq r = 53.9 \implies Fib_n = 55. &&\\
+ \text{Fibonacci Sequence}&: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55
+ &&\\
+ n &= 10.
+\end{align*}
+
+\textbf{\underline{Iterations:}}
+\newline
+
+\begin{tabular}{ |c|c|c|c|c|c|c|c| }
+\hline
+iteration & a & $x_1$ & $x_2$ & b & $f(x_1)$ & comp & $f(x_2)$ \\ 
+\hline
+1 & (0.00,2.00,4.00) & (0.76,3.15,5.53) & (1.24,3.85,6.47) & (2.00,5.00,8.00) & 11.385 & $>$ & 7.367 \\ 
+\hline
+2 & (0.76,3.15,5.53) & (1.24,3.85,6.47) & (1.53,4.29,7.05) & (2.00,5.00,8.00) & 7.367 & $>$ & 5.394 \\ 
+\hline
+3 & (1.24,3.85,6.47) & (1.53,4.29,7.05) & (1.71,4.56,7.42) & (2.00,5.00,8.00) & 5.394 & $>$ & 4.354 \\ 
+\hline
+4 & (1.53,4.29,7.05) & (1.71,4.56,7.42) & (1.82,4.73,7.64) & (2.00,5.00,8.00) & 4.354 & $>$ & 3.802 \\ 
+\hline
+5 & (1.71,4.56,7.42) & (1.82,4.73,7.64) & (1.89,4.84,7.78) & (2.00,5.00,8.00) & 3.802 & $>$ & 3.463 \\ 
+\hline
+6 & (1.82,4.73,7.64) & (1.89,4.84,7.78) & (1.93,4.89,7.85) & (2.00,5.00,8.00) & 3.463 & $>$ & 3.303 \\ 
+\hline
+7 & (1.89,4.84,7.78) & (1.93,4.89,7.85) & (1.96,4.95,7.93) & (2.00,5.00,8.00) & 3.303 & $>$ & 3.148 \\ 
+\hline
+8 & (1.93,4.89,7.85) & (1.96,4.95,7.93) & (1.96,4.95,7.93) & (2.00,5.00,8.00) & 3.148 & $>$ & 3.148 \\ 
+\hline
+\end{tabular}
+\newline
+
+\begin{align*}
+  x^* = midpoint(a,b) = (1.98, 4.97, 7.96)
+\end{align*}
+
+\subsection*{b.}
+\begin{align*}
+  \vec{\nabla}(E) 
+  = 
+    \left(
+      \frac{\partial E}{\partial x},
+      \frac{\partial E}{\partial y},
+      \frac{\partial E}{\partial z}
+    \right)
+  = \left(
+      28x -4y -6z -3,
+      2y -4x,
+      2z -6x
+    \right)
+\end{align*}
+\begin{align*}
+  \nabla\left(E\left(1.98, 4.97, 7.96\right)\right)
+   = \left(-15.2, 2.02, 4.04\right)
+\end{align*}
+\begin{align*}
+  ||\nabla(E(1.98, 4.97, 7.96))|| &= 15.86
+\end{align*}
+
+Let $\theta$ be the angle between the segment direction, $\vec{L_0}$, and the gradient direction at the point of minimum, $\vec{\nabla}(E(1.98, 4.97, 7.96)$). Then:
+\begin{align*}
+  \cos(\theta) 
+  &= \frac{u \cdot v}{\lVert u \rVert \lVert v \rVert} &&\\
+  &= \frac{\left(2,3,4\right) \cdot \left(-15.2, 2.02, 4.04 \right)}{5.39 * 15.86} &&\\
+  &= \frac{2*(-15.2) + 3*2.02 + 4*4.04}{5.39 * 15.86} = \frac{-8.18}{84.49} = 0.097 &&\\
+  \implies& \theta = 84.4^\circ.
+\end{align*}
+
+This shows that the directions are nearly orthogonal.
+\newpage
+
+\section*{4.}
+Consider the problem: Minimize $(2x+y-4)^2 + (4x -3y-2)^2$. Starting at $(0,0)$, find the minimum along the steepest decent direction at $(0, 0)$, find the minimum along the steepest decent direction at (0, 0) using Powell's quadratic interpolation and $\delta = 1$. How many quadratic interpolations are expected to lead to the minimum in this direction?
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\subsection*{a.}
+
+Denote $F(x,y) = (2x+y-4)^2 + (4x -3y-2)^2$.
+
+Graphical visualization (using a contour plot):
+% Comment: Force the image to fit in the remaining page width.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./assignment-1-problem-4-contour-plot.png}
+\end{figure}
+
+First, we compute the gradient:
+\begin{align*}
+  \nabla (F(x,y) 
+  &= )\left( \frac{\partial E}{\partial x}, \frac{\partial E}{\partial y} \right) &&\\
+  \frac{\partial E}{\partial x} &= 2(2x + y - 4)(2) + 2(4x - 3y - 2)(4) &&\\
+  \frac{\partial E}{\partial y} &=  2(2x + y - 4)(1) + 2(4x - 3y - 2)(-3) &&\\
+  \implies& \nabla (F(0,0)) = \left(-32, 4 \right)
+\end{align*}
+
+Next, we compute the steepest descent direction at $(0,0)$:
+\begin{align*}
+  -\nabla (F(0,0)) &= \left(32, -4\right) &&\\
+  \vec{d} & = \left(8, -1\right).
+\end{align*}
+
+Along the steepest descent direction, we parameterize $(x,y)$ in terms of $\Delta$:
+\begin{align*}
+  \left(x, y\right) = \left(0,0\right) + \Delta\left(8, -1\right) = \left(8\Delta, -\Delta\right)
+\end{align*}
+
+And parametrize $F$ in terms of $\Delta$:
+\begin{align*}
+  F(\Delta) 
+  &= F(8\Delta, -\Delta) = (15\Delta - 4)^2 + (35\Delta - 2)^2 &&\\
+  &= 1450 \Delta^2 - 260 \Delta + 20.
+\end{align*}
+
+
+\begin{center}
+  \begin{tabular}{ |c|c| }
+  \hline
+  $\Delta$ & $F(\Delta)$  \\ 
+  \hline 
+  -1	& 1730	\\
+  0	  & 20	\\
+  2	  & 1210	\\
+  \hline
+  \end{tabular}
+\end{center}
+
+Next, we use Powell's quadratic interpolation at the 3 points: $-1$, $0$, $1$
+Side note: Since the the function $F$ is already quadratic, the quadratic interpolation would just give $F$ back.
+
+\begin{align*}
+  \Delta_c &= \frac{-1+1}{2} = 0 &&\\
+  y &= x-\Delta_c &&\\
+  G(y) &= ay^2 + by + c &&\\
+  G(-1) &= G^- = 1730 &&\\
+  G(0) &= G^0 = 20 &&\\
+  G(1) &= G^+ = 1210 &&\\
+\end{align*}
+Looking up the quadratic interpolation formulas from the lecture slides, we get:
+\begin{align*}
+  a &= \frac{G^+ + G^- -2G^0}{2 \delta^2} = \frac{1730 + 1210 - 2*20}{2*1^2} = 1450 &&\\
+  b &= \frac{G^+ - G^-}{2 \delta^2} = \frac{1730 - 1210}{2*1} = 260 &&\\
+  y^* &= \frac{-b}{2a} = \frac{-260}{2*1450} = 0.09.
+\end{align*}
+
+Transforming back to get $\Delta*$:
+\begin{align*}
+  \Delta^* &= y^* + x_c = 0.09 + 0 = 0.09 &&\\
+  \implies& x^* = 8 \Delta^* = 0.72 &&\\
+  \implies& y^* = -\Delta^* = -0.09 &&\\
+  \implies& F^* = 8.34. &&\\
+\end{align*}
+
+\subsection*{b.}
+Since the function $F$ is quadratic, only one interpolation is needed to find the exact minimum.
+
+\newpage
+
+\section*{5.}
+Construct three simplices of the simplex method to find the minimum of
+$F = 10x^2 - 4xy + 5y^2 - 7y$ using the initial simplex with vertices: (0,0), (0.5, 0), (0, 0.5).
+
+\noindent
+Show the steps on a graph paper.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\underline{\textbf{Note:}} After finishing the solution, I realized that, instead of reflecting the maximum vertex, I reflected the centroid of the simplex. The solution still converged, but perhaps at a slower rate.
+\newline
+
+Assume an expansion coefficient $\gamma = 2$ and a contraction coefficient $\beta = 1/2$.
+\newline
+
+\textbf{\underline{Iteration 1:}}
+\newline
+
+\qquad
+\underline{Step 1: Evaluate the function at all vertiex points:}
+
+\begin{align*}
+  x_1 &= (0,0)   &F(x_1) &= 0 \\
+  x_2 &= (0.5,0) &F(x_2) &= 2.5 \\
+  x_3 &= (0,0.5) &F(x_3) &= -2.5
+\end{align*}
+
+\qquad
+$\implies x_l = x_3, \quad x_h = x_2.$
+\newline
+
+\qquad
+\underline{Step 2: Find the centroid point $x_c$:}
+\begin{align*}
+  x_c    &= \frac{1}{3} (x_1 + x_2 + x3) = (0.167, 0.167) \\
+  F(x_c) &= -0.86.
+\end{align*}
+\newline
+
+\qquad
+\underline{Step 3: Find the reflection point $x_r$:}
+\begin{align*}
+  x_r    &= 2x_c - x_h = (-0.167, 0.334) \\
+  F(x_r) &= -1.28.
+\end{align*}
+\newline
+
+\qquad
+\underline{Step 4: Decision point: Accept, expand, or contract?:}
+\newline
+
+\qquad
+$F(x_r) < F(x_h)$, but $F(x_r) > F(x_3)$ $\implies$ Accept.
+\newline
+
+\qquad
+\underline{Step 5: Test for convergence (standard-deviation):}
+\begin{align*}
+  Q = \sqrt{\frac{\sum_{i=1}^{n}  [ F(x_i) - F(x_c) ]^2 }{n}} = 1.057.
+\end{align*}
+\newline
+\newline
+
+
+\textbf{\underline{Iteration 2:}}
+\newline
+
+\qquad
+\underline{Step 1: Evaluate the function at all vertiex points:}
+
+\begin{align*}
+  x_1 &= (0,0)   &F(x_1) &= 0 \\
+  x_2 &= (-0.167,0.334) &F(x_2) &= -1.28 \\
+  x_3 &= (0,0.5) &F(x_3) &= -2.5
+\end{align*}
+
+\qquad
+$\implies x_h = x_1.$
+\newline
+
+\qquad
+\underline{Step 2: Find the centroid point $x_c$:}
+\begin{align*}
+  x_c    &= \frac{1}{2} (x_1 + x_2 + x_3) = (-0.056, 0.278) \\
+  F(x_c) &= -1.467.
+\end{align*}
+\newline
+
+\qquad
+\underline{Step 3: Find the reflection point $x_r$:}
+\begin{align*}
+  x_r    &= 2x_c - x_h = (-0.111,0.556) \\
+  F(x_r) &= -1.97
+\end{align*}
+\newline
+
+\qquad
+\underline{Step 4: Decision point: Accept, expand, or contract?:}
+\newline
+
+\qquad
+$F(x_r) < F(x_h)$, but $F(x_r) > F(x_3)$ $\implies$ Accept.
+\newline
+
+\qquad
+\underline{Step 5: Test for convergence (standard-deviation):}
+\begin{align*}
+  Q = \sqrt{\frac{\sum_{i=1}^{n}  [ F(x_i) - F(x_c) ]^2 }{n}} = 0.548.
+\end{align*}
+\newline
+\newline
+
+\textbf{\underline{Iteration 3:}}
+\newline
+
+\qquad
+\underline{Step 1: Evaluate the function at all vertiex points:}
+
+\begin{align*}
+  x_1 &= (-0.111,0.556)   &F(x_1) &= -1.97 \\
+  x_2 &= (-0.167,0.334) &F(x_2) &= -1.28 \\
+  x_3 &= (0,0.5) &F(x_3) &= -2.5
+\end{align*}
+
+\qquad
+$\implies x_h = x_2.$
+\newline
+
+\qquad
+\underline{Step 2: Find the centroid point $x_c$:}
+\begin{align*}
+  x_c    &= \frac{1}{3} (x_1 + x_2+ x_3) = (-0.093,0.463) \\
+  F(x_c) &= -1.912.
+\end{align*}
+\newline
+
+\qquad
+\underline{Step 3: Find the reflection point $x_r$:}
+\begin{align*}
+  x_r    &= 2x_c - x_h = (-0.018,0.593) \\
+  F(x_r) &= -2.347.
+\end{align*}
+\newline
+
+\qquad
+\underline{Step 4: Decision point: Accept, expand, or contract?:}
+\newline
+
+\qquad
+$F(x_r) < F(x_h)$, but $F(x_r) > F(x_3)$ $\implies$ Accept.
+\newline
+
+\qquad
+\underline{Step 5: Test for convergence (standard-deviation):}
+\begin{align*}
+  Q = \sqrt{\frac{\sum_{i=1}^{n}  [ F(x_i) - F(x_0) ]^2 }{n}} = 0.322.
+\end{align*}
+\newline
+
+\qquad
+The final simplex is given by:
+\begin{align*}
+  x_1 &= (-0.111,0.556)   &F(x_1) &= -1.97 \\
+  x_2 &= (-0.018,0.593) &F(x_2) &= -2.347 \\
+  x_3 &= (0,0.5) &F(x_3) &= -2.5
+\end{align*}
+
+\qquad
+and the solution is given by:
+\begin{align*}
+  x^* &= x_3 = (0, 0.5) &&\\
+  F(x^*) &= -2.5.
+\end{align*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./1.assignment-1-problem-5-contour-plot.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./2.assignment-1-problem-5-contour-plot.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./3.assignment-1-problem-5-contour-plot.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./4.assignment-1-problem-5-contour-plot.png}
+\end{figure}
+
+\newpage
+
+\section*{6.}
+
+Carry out three steps to find three new base points of pattern search to Minimize 
+\begin{align*}
+  F = x_1^2 x_2^2 + (x_1 - 3)^2(x_2 - 2)^2
+\end{align*}
+starting at $x= (0, 0), \delta=0.2$ 
+for both directions. Show the steps taken on graph paper.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\begin{align*}
+  x^0 = (0, 0) &&\\
+  F(0, 0) = 36
+\end{align*}
+
+\underline{Step 1: Exploration Move}
+\begin{align*}
+  b^0 = x^0 &= (0, 0) &&\\
+  F(0.2, 0) &= 31.36 &&\\
+  F(-0.2, 0) &= 40.96 &&\\
+  F(0.2, 0.2) &= 25.40 &&\\
+  F(0.2, -0.2) &= 37.95.
+\end{align*}
+
+\qquad
+$\implies b^1 = (0.2, 0.2).$
+\newline
+
+\underline{Step 2: Pattern Move Followed by an Exploration Move}
+\begin{align*}
+  x^1 = 2b^1 - b^0 &= (0.4, 0.4) &&\\
+  F(0.6, 0.4) &= 14.80 &&\\
+  F(0.2, 0.4) &= 20.08 &&\\
+  F(0.6, 0.6) &= 15.38 &&\\
+  F(0.6, 0.2) &= 18.68.
+\end{align*}
+
+\qquad
+$\implies b^2 = (0.6, 0.4).$
+\newline
+
+\underline{Step 3: Pattern Move Followed by an Exploration Move}
+\begin{align*}
+  x^2 = 2b^2 - b^1 &= (1.0, 0.6) &&\\
+  F(1.2, 0.6) &= 6.87 &&\\
+  F(0.8, 0.6) &= 9.72 &&\\
+  F(1.2, 0.8) &= 5.59 &&\\
+  F(1.2, 0.4) &= 8.52.
+\end{align*}
+
+\qquad
+$\implies b^3 = (1.2, 0.8).$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{./assignment-1-problem-6.png}
+\end{figure}
+\newpage
+
+\section*{7.}
+a. If the function $F(x)$ is first order differentiable, then the statement "$F(x)$ is convex" and the inequality $F(x) \geq F(x_0) + (x-x_0)^T \nabla F(x_0)$ are equivalent. 
+Moreover:
+b. if $F(x)$ is also second order differentiable, then the convexity is equivalent to the statement that "The Hessain matrix of $F(x)$ is positive definite for all x". Notice that $x$ is a vector and that equivalence means if and only if.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+Note: I consulted the textbook "'Convex Optimization" by Boyd \& Vandenberghe.
+
+\subsection*{a. First-Order Convexity Condition}
+\underline{Forward Direction $\implies$:}
+\begin{proof}
+  \begin{flalign*}
+    &\text{Assume: } f \text{ is convex; } x,\: y \in \operatorname{dom}(f) \text{; and } 0 < t < 1. &&\\
+    &\implies f(tx + (1-t)y) \leq tf(x) + (1-t)f(y) &&\\
+    & \text{But: } tx + (1-t)y = x + (1-t)(y-x) &&\\
+    &\implies f(x + (1-t)(y-x)) \leq tf(x) + (1-t)f(y) &&\\
+    & \text{Subtract $f(x)$ from both sides: } &&\\
+    &\implies f(x + (1-t)(y-x)) -f(x) \leq tf(x) + (1-t)f(y) - f(x) &&\\
+    &\implies f(x + (1-t)(y-x)) -f(x) \leq (t-1)f(x) + (1-t)f(y) &&\\
+    & \text{Let } h = (1-t) > 0: &&\\
+    &\implies f(x + h(y-x)) -f(x) \leq h(f(y) -f(x)) &&\\
+    & \text{Divide by h: } &&\\
+    &\implies \frac{f(x + h(y-x)) -f(x)}{h} \leq f(y) - f(x) &&\\
+    & \text{Taking the limit as } h \to 0 \text{, the L.H.S. gives the directional derivative along the direction }(y-x): &&\\
+    &\implies \nabla f(x)^T (y-x) \leq f(y) - f(x) &&\\
+    &\text{Rearranging, we get the desired result:} &&\\
+    &\implies f(y) \geq f(x) + \nabla f(x)^T (y-x) &&\\
+  \end{flalign*}
+\end{proof}
+
+\underline{Backward Direction $\impliedby$:}
+\begin{proof}
+  \begin{flalign*}
+    &\text{Assume: } f(y) \geq f(x) + \nabla f(x)^T (y-x) &&\\
+    &\text{Let $x$, $y$, $z$ be 3 points in the domain of $f$, such that: $z = tx + (1-t)y$, where $0 < t < 1$} &&\\
+    &\text{Applying the inequality to the 2 pairs: $(x, z)$ and $(y, z)$: } &&\\
+    &\implies f(x) \geq f(z) + \nabla f(z)^T (x-z)
+    \qquad \text{and} \qquad 
+    f(y) \geq f(z) + \nabla f(z)^T (y-z) &&\\
+    &\implies \text{Multiplying the first inequality by $t$ and the second by $(1-t)$ and adding:} &&\\
+    &\implies tf(x) + (1-t)f(y) \geq tf(z) + (1-t) f(z) + t \nabla f(z)^T (x-z) + (1-t) f(z)^T (y-z) &&\\
+    &\implies tf(x) + (1-t)f(y) \geq f(z) + t \nabla f(z)^T (x-z) + (1-t) f(z)^T (y-z) &&\\
+    &\implies tf(x) + (1-t)f(y) \geq f(z) + \nabla f(z)^T (t(x-z) + (1-t)(y-z)) &&\\
+    &\text{But the expression: $t(x-z) + (1-t)(y-z)$ is zero} &&\\
+    &\implies tf(x) + (1-t)f(y) \geq f(z) &&\\
+    &\implies \text{$f$ is convex.} &&\\
+  \end{flalign*}
+\end{proof}
+
+\end{document}
+
