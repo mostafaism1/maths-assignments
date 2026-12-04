@@ -1,0 +1,388 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{indentfirst}
+\author{Mostafa Hassanein}
+\title{
+  MTH-691 Advanced Topics in Mathematics \\
+  Assignment 2 (Sheet 5): Probability Theory: Multivariate Random Variables and Conditioning}
+\date{15 November 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{1}
+Let $X$ and $Y$ be independent $Exp(1)$-distributed random variables. Find the conditional distribution of $X$ given that $X+Y=c$ ($c$ is a positive constant).
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+First, we compute the joint distribution $f_{X,Y}(x,y)$:
+\begin{align*}
+  & f_X(x) = e^{-x} \quad \land \quad f_Y(y) = e^{-y} \tag*{(Since $X$, $Y$ are $Exp(1)$-distributed)} &&\\
+  \implies&f_{X,Y}(x,y) = f_X(x) * f_Y(y) \tag*{(By Independence of $X$ and $Y$)} &&\\
+  \implies& f_{X,Y}(x,y) = e^{-x} * e^{-y} = e^{-(x+y)}
+\end{align*}
+\newline
+
+Next, we perform a change of variables from $X,\: Y$ to $U=X,\: V=X+Y$:
+\begin{align*}
+  &\text{Let: } U = X,\: V = X+Y &&\\
+  \implies& X = U,\: Y = V - U &&\\
+  \implies& \mathbf{J} = \begin{vmatrix}
+    1 & 0 \\
+    -1 & 1
+  \end{vmatrix} = 1 &&\\
+  \implies& f_{U,V}(u,v) = f_{X,Y}(x,y) \cdot \mathbf{J} = e^{-v} \cdot 1 = e^{-v}.
+\end{align*}
+\newline
+
+Next, we compute the marginal distribution $f_V(v)$:
+\begin{align*}
+  f_V(v) 
+  &= \int_{0}^{v} f_{U,V}(u,v) du &&\\
+  &= \int_{0}^{v} e^{-v} du = ve^{-v}.
+\end{align*}
+\newline
+
+Finally, we compute the required condition distribution $f_{X|X+Y=c}$ as follows:
+\begin{align*}
+  f_{X|X+Y=c}(x)
+  &= f_{U|V=c}(u) &&\\
+  &= \frac{f_{U,V}(u,c)}{f_V(c)} &&\\
+  &= \frac{e^{-c}}{ce^{-c}} = \frac{1}{c}, \quad 0 \leq X \leq c.
+\end{align*}
+\newline
+
+\textbf{\underline{Interpretation}}: This is the uniform distribution on $[0, c]$.
+\newpage
+
+\section*{5.}
+The random variables $N, X_1, X_2, \cdots$ are independent, $N \in Po(\lambda)$, $X_k \in Be(1/2)$, $k \geq 1$. Set
+\begin{align*}
+  Y_1 = \sum_{k=1}^{N} X_k 
+  \quad \text{and} \quad
+  Y_2 = N - Y_1
+\end{align*}
+($Y_1 = 0$ for $N = 0$). Show that $Y_1$ and $Y_2$ are independent, and determine their distributions.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\textbf{\underline{Notes}}:
+
+- This type of problem is called "Poisson Thinning".
+
+- Out of $N$ Bernouli trials, $Y_1$ represents the success count and $Y_2$ represents the failure count.
+
+- On a first encounter, one might assume that $Y_1$ and $Y_2$ should be dependent, because knowing the value of $Y_1$, one can compute $Y_2$ as $Y_2 = N - Y_1$. However, this is only true when $N$ is a fixed value. This does not hold when $N$ is randomly distrubted, because knowing the value of $Y_1$ doesn't allow us to infer $Y_2$.
+\newline
+
+\underline{Required to show:}
+
+To demonstrate independence of $Y_1$ and $Y_2$, we have to show that the joint distribution factors into a product of the marginal distributions:
+\begin{align*}
+  f_{Y_1,Y_2}(y_1,y_2) = f_{Y_1}(y_1) * f_{Y_2}(y_2)
+\end{align*}
+\newline
+
+We begin by formulating the problem as a conditioning problem and computing the conditional distribution:
+\begin{align*}
+  &Y_1 | N=n \in Bin(n, 1/2), \quad N \in Po(\lambda) &&\\
+  \implies& p_{Y_1| N = n}(y_1) = \binom{n}{y_1} (1/2)^{y_1} * (1/2)^{n-y_1} 
+  = \binom{n}{y_1} (1/2)^n
+\end{align*}
+
+Next, we compute the joint distribution:
+\begin{align*}
+  p_{Y_1,N}(y_1, n) 
+  &= p_{Y_1| N = n}(y_1) * p_N(n) &&\\
+  &= \binom{n}{y_1} (1/2)^n * e^{-\lambda} \frac{\lambda^n}{n!}
+\end{align*}
+
+Next, we perform a change of variables from $Y_1$ and $N$, to $U=N_1$ and $V=N-Y_1$:
+\begin{align*}
+  &\text{Let: } U = Y_1,\: V = N-Y_1 &&\\
+  \implies& Y_1 = U,\: N = U + V
+\end{align*}
+
+Next, we compute $p_{U,V)(u,v)}$:
+\begin{align*}
+  p_{U,V}(u,v) 
+  &= p_{Y_1,N}(u,u+v) &&\\
+  &= \binom{(u+v)}{u} (1/2)^{u+v} * e^{-\lambda} \frac{\lambda^{u+v}}{(u+v)!}.
+\end{align*}
+
+\noindent
+(\underline{Note:} We didn't need to multiply by the determinant of the Jacobian because we are working with a discrete probability mass not a continuous density.)
+\newline
+
+Finally, we massage the equation so that it becomes separable:
+\begin{align*}
+  p_{U,V}(u,v)
+  &= \binom{(u+v)}{u} (1/2)^{u+v} * e^{-\lambda} \frac{\lambda^{u+v}}{(u+v)!} &&\\
+  &= \frac{(u+v)!}{u! v!} (1/2)^{u+v} * e^{-\lambda} \frac{\lambda^{u+v}}{(u+v)!} &&\\
+  &= \frac{1}{u! v!} (1/2)^{u+v} * e^{-\lambda} \lambda^{u+v} &&\\
+  &= 
+  \bigl[ e^{-\lambda/2} \frac{(\lambda/2)^u}{u!}\bigr]
+  *
+  \bigl[ e^{-\lambda/2} \frac{(\lambda/2)^v}{v!}\bigr] &&\\
+  &= p_{U}(u) * p_{V}(v).
+\end{align*}
+
+This implies that both $U$ and $V$ (and thus $Y_1$ and $Y_2$) are independent.
+
+Additionally, it shows that both random variables follow a $Po(\lambda/2)$ distribution.
+\newpage
+
+\section*{8.}
+The density function of the two-dimensional random variable (X, Y) is:
+\begin{align*}
+  f_{X,Y} (x,y) = \begin{cases}
+  \frac{x^2}{2 \cdot y^3} \cdot e^{-\frac{x}{y}} & \text{for } 0 < x < \infty,\: 0 < y < 1 \\
+  0 & \text{otherwise}
+\end{cases}
+\end{align*}
+
+(a) Determine the distribution of $Y$.
+
+(b) Find the conditional distribution of $X$ given that $Y = y$.
+
+(c) Use the results from (a) and (b) to  compute $EX$ and $VarX$.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\subsection*{(a)}
+\begin{align*}
+  f_{Y} (y) 
+  &= \int_{x=0}^{\infty} f_{X,Y} (x,y) dx &&\\
+  &= \int_{x=0}^{\infty} \frac{x^2}{2 y^3} \cdot e^{-\frac{x}{y}} dx
+\end{align*}
+
+The integral can be computed by performing the change of variables $u=x/y$:
+\begin{align*}
+  &\text{Let } u = x/y &&\\
+  \implies& x = uy &&\\
+  \implies& dx = ydu.
+\end{align*}
+
+Substituting into the integral:
+\begin{align*}
+  f_{Y} (y)  
+  &= \int_{x=0}^{\infty} \frac{x^2}{2 y^3} \cdot e^{-\frac{x}{y}} dx  &&\\
+  &= \int_{x=0}^{\infty} \frac{u^2 y^2}{2 y^3} \cdot e^{-u} y du &&\\
+  &= \frac{1}{2} \int_{x=0}^{\infty} u^2 e^{-u} du &&\\
+  &= 1.
+\end{align*}
+
+This implies that $Y$ is uniformly distributed over $(0,1)$.
+
+\subsection*{(b)}
+\begin{align*}
+  f_{X|Y=y}(x) 
+  &= \frac{f_{X,Y}(x,y)}{f_Y(y)} &&\\
+  &= \frac{\frac{x^2}{2 \cdot y^3} \cdot e^{-\frac{x}{y}}}{1} = \frac{x^2}{2 \cdot y^3} \cdot e^{-\frac{x}{y}}.
+\end{align*}
+
+This is a Gamma distribution: $\Gamma(3, y)$.
+
+\subsection*{(c)}
+Applying the law of total expectation and the law of total variance:
+\begin{align*}
+  &EX = E[E[X|Y=y]] &&\\
+  &VarX = 
+  E[Var[X|Y=y]]
+  +
+  Var[E[X|Y=y]]
+\end{align*}
+
+We begin by computing $E[X|Y=y]$ and $Var[X|Y=y]$:
+\begin{align*}
+  &E[X|Y=y] = 3y &&\\
+  &Var[X|Y=y] = 3y^2.
+\end{align*}
+
+Finally, we compute $EX$ and $VarX$:
+\begin{align*}
+  EX &= E[E[X|Y=y]] = E[3y] = 1.5 &&\\
+  VarX &= E[Var[X|Y=y]] + Var[E[X|Y=y]] \\
+  &= E[3y^2] + Var[3y] \\
+  &= E[3y^2] + \bigl( E[9y^2] - E[3y]^2 \bigr) \\
+  &=  1 + 3 - 1.5^2 = 6.25.
+\end{align*}
+\newpage
+
+\section*{17.}
+Suppose that the joint density of $X$ and $Y$ is given by:
+\begin{align*}
+  f(x,y) = \begin{cases}
+    xe^{-x-xy} & \text{when } x > 0, y > 0, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{align*}
+
+Determine the regression functions $E(Y|X=x)$ and $E(X|Y=y)$.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+We begin by computing the marginal probability densities (pdf's):
+\begin{align*}
+  f_{X}(x) 
+  &= \int_{y=0}^{\infty} f_{X,Y}(x,y) dy &&\\
+  &= \int_{y=0}^{\infty} xe^{-x-xy} dy &&\\
+  &= xe^{-x} \int_{y=0}^{\infty} e^{-xy} dy &&\\
+  &= xe^{-x} * - \frac{1}{x} e^{-xy} \Big|_{y=0}^\infty 
+  = -e^{-x} &&\\
+  f_{Y}(y)
+  &= \int_{x=0}^{\infty} f_{X,Y}(x,y) dx &&\\
+  &= \int_{x=0}^{\infty} xe^{-x-xy} dx &&\\
+  &= \int_{x=0}^{\infty} xe^{-(1+y)x} dx &&\\
+  &= x * \frac{-1}{(1+y)} e^{-(1+y)x}
+  + \frac{-1}{(1+y)^2} e^{-(1+y)x} \Big|_{x=0}^\infty &&\\
+  &= \frac{1}{(1+y)^2}
+\end{align*}
+
+Next, we compute the conditional pdf's:
+\begin{align*}
+  f_{X|Y=y}(x)
+  &= \frac{f_{X,Y}(x,y)}{f_Y(y)} &&\\
+  &= \frac{xe^{-x-xy}}{\frac{1}{(1+y)^2}} &&\\
+  &= (1+y)^2 xe^{-x-xy} = \Gamma(2, 1/1+y) &&\\
+  f_{Y|X=x}(y)
+  &= \frac{f_{X,Y}(x,y)}{f_X(x)} &&\\
+  &= \frac{xe^{-x-xy}}{-e^{-x}}
+  = -xe^{-xy} = Exp(1/x)
+\end{align*}
+
+Finally, we compute the regression functions:
+\begin{align*}
+  E\left[X|Y=y\right]
+  &= E\left[f_{X|Y=y}\right] &&\\
+  &= E\left[\Gamma(2, 1+y)\right] = \frac{2}{1+y} &&\\
+  E\left[Y|X=x\right]
+  &= E\left[f_{Y|X=x}\right] &&\\
+  &= E\left[Exp(1/x)\right] = 1/x &&\\
+\end{align*}
+\newpage
+
+\section*{25.}
+Let $X$ and $Y$ have joint density
+\begin{align*}
+  f(x,y) = \begin{cases}
+    \frac{c}{x^4y}, & \text{when } 1 < y < x, \\
+    0, \text{otherwise.}
+  \end{cases}
+\end{align*}
+
+Compute the conditional expectations $E(Y|X=x)$ and $E(X|Y=y)$.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+First, we must compute the value of the constant $c$ such that the probability is normalized (Kolmogorov Axiom \#2).
+\begin{align*}
+  &\int_{x=1}^{\infty} \int_{y=1}^{x} \frac{c}{x^4y} dy dx = 1 &&\\
+  \implies& c/9 = 1 &&\\
+  \implies& c = 9.
+\end{align*}
+
+We begin by computing the marginal probability densities (pdf's):
+\begin{align*}
+  f_{X}(x) 
+  &= \int_{y=1}^{x} f_{X,Y}(x,y) dy &&\\
+  &= \int_{y=1}^{x} \frac{9}{x^4y} dy &&\\
+  &= \frac{9}{x^4} \ln{y} \Big|_{y=1}^x = \frac{9}{x^4} \ln{x} &&\\
+  f_{Y}(y)
+  &= \int_{x=y}^{\infty} f_{X,Y}(x,y) dx &&\\
+  &= \int_{x=y}^{\infty} \frac{9}{x^4y} dx &&\\
+  &= \frac{9}{-3yx^3}\Big|_{x=y}^\infty = \frac{3}{y^4}.
+\end{align*}
+
+Next, we compute the conditional pdf's:
+\begin{align*}
+  f_{X|Y=y}(x)
+  &= \frac{f_{X,Y}(x,y)}{f_Y(y)} &&\\
+  &= \frac{\frac{9}{x^4y}}{\frac{3}{y^4}} = 3\frac{y^3}{x^4} &&\\
+  f_{Y|X=x}(y)
+  &= \frac{f_{X,Y}(x,y)}{f_X(x)} &&\\
+  &= \frac{\frac{9}{x^4y}}{\frac{9}{x^4} \ln{x}} = \frac{1}{y \ln{x}}.
+\end{align*}
+
+Finally, we compute the conditional expectations:
+\begin{align*}
+  E\left[X|Y=y\right]
+  &= E\left[f_{X|Y=y}\right] &&\\
+  &= E\left[3\frac{y^3}{x^4}\right] &&\\
+  &= \int_{x=y}^{\infty} x*3\frac{y^3}{x^4} dx &&\\
+  &= \int_{x=y}^{\infty} 3\frac{y^3}{x^3} dx &&\\
+  &= -\frac{3}{2}y^3x^{-2} \Big|_{x=y}^\infty = \frac{3}{2}y &&\\
+  E\left[Y|X=x\right]
+  &= E\left[f_{Y|X=x}\right] &&\\
+  &= E\left[\frac{1}{y \ln{x}}\right] &&\\
+  &= \int_{y=1}^{x} y*\frac{1}{y \ln{x}} dy &&\\
+  &= \int_{y=1}^{x} \frac{1}{\ln{x}} dy &&\\
+  &= \frac{1}{\ln{x}} y \Big|_{y=1}^x &&\\
+  &= \frac{x}{\ln{x}} - \frac{1}{\ln{x}} = \frac{x-1}{\ln{x}}
+\end{align*}
+\newpage
+
+\section*{35.}
+Let $X$ and $Y$ be jointly distributed random variables such that
+\begin{align*}
+  Y|X=x \in Bin(n, x) \quad \text{with } X \in U(0, 1)
+\end{align*}
+
+Compute $EY$, $VarY$, and $Cov(X, Y)$ (without using what is known from Section 4 about the distribution of $Y$).
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+First, we compute $EY$ using the law of total expectation:
+\begin{align*}
+  EY 
+  &= E\left[E \left[Y|X\right]\right] &&\\
+  &= E\left[nX\right] &&\\
+  &= nE\left[X\right] = \frac{1}{2}n.
+\end{align*}
+
+Next, we compute $VarY$ using the law of total variance:
+\begin{align*}
+  VarY 
+  &= E\left[Var\left[Y|X\right]\right]
+  + Var\left[E\left[Y|X\right]\right] &&\\
+  &= E\left[nX\left(1-X\right)\right]
+  + Var\left[nX\right] &&\\
+  &= nE\left[X-X^2\right]
+  + n^2Var\left[X\right] &&\\
+  &= nE\left[X\right]
+  - nE\left[X^2\right]
+  + n^2\left(E[X^2] - EX^2\right) &&\\
+  &= \frac{1}{2}n
+  - \frac{1}{3}n
+  + n^2\left(\frac{1}{3} - \left(\frac{1}{2}\right)^2\right) &&\\
+  &= \frac{1}{2}n - \frac{1}{3}n + \frac{1}{12}n^2 &&\\
+  &= \frac{1}{12}n^2 + \frac{1}{6}n = \frac{1}{12} n \left(n + 2\right).
+\end{align*}
+
+Finally, we compute $Cov(X,Y)$:
+\begin{align*}
+  Cov\left(X,Y\right) 
+  &= E\left[XY\right] - E\left[X\right] E\left[Y\right] &&\\
+  &= E\left[E\left[XY|X\right]\right] - E\left[X\right] E\left[Y\right] &&\\
+  &= E\left[XE\left[Y|X\right]\right] - E\left[X\right] E\left[Y\right] &&\\
+  &= E\left[X(nX)\right] - E\left[X\right] E\left[Y\right] &&\\
+  &= nE\left[X^2\right] - E\left[X\right] E\left[Y\right] &&\\
+  &= \frac{1}{3} n - \frac{1}{2} \cdot \frac{1}{2} n = \frac{1}{12} n.
+\end{align*}
+
+
+\end{document}
