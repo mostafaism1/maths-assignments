@@ -1,0 +1,490 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{indentfirst}
+\author{Mostafa Hassanein}
+\title{
+  MTH-691 Advanced Topics in Mathematics \\
+  Assignment 3 (Sheet 5): Probability Theory: The Multivariate Normal Distribution}
+\date{15 December 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{3}
+\noindent
+The random variables $X_1$ and $X_2$ are independent and $N(0,1)$-distributed.
+Set
+\begin{align*}
+  Y_1 = \frac{X_1^2 - X_2^2}{\sqrt{X_1^2 + X_2^2}}
+  \qquad \text{and} \qquad 
+  Y_2 = \frac{2X_1X_2}{\sqrt{X_1^2 + X_2^2}}
+\end{align*}
+Show that $Y_1$ and $Y_2$ are independent, $N(0,1)$-distributed random variables.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\noindent
+The shape of $Y_1$ and $Y_2$ resembles polar co-ordinates. So, we start by performing a polar coordinate transformation:
+\begin{align*}
+  X_1 &= R\cos(\theta) &&\\
+  X_2 &= R\sin(\theta) &&\\
+  \implies \mathbf{|J|} &= \begin{vmatrix}
+    \cos(\theta) & r\sin(\theta) \\
+    \sin(\theta) & r\cos(\theta)
+  \end{vmatrix} = r\cos^2(\theta) + r\sin^2(\theta) = r.
+\end{align*}
+
+\noindent
+Let $\phi = 2\theta$, then $Y_1$ and $Y_2$ are:
+\begin{align*}
+  Y_1 &= R\cos(2\theta) = R\cos(\phi) &&\\
+  Y_2 &= R\sin(2\theta) = R\sin(\phi)
+\end{align*}
+
+\noindent
+The joint density is:
+\begin{align*}
+  &f_{X_1, X_2} (x_1, x_2) = \frac{1}{2\pi} e^{-\frac{(x_1^2 + x_2^2)}{2}} &&\\
+  \implies& f_{R, \theta} (r, \theta) = f_{X_1, X_2} (x_1, x_2) * \mathbf{|J|} &&\\
+  &= \frac{1}{2\pi} r \exp(-\frac{((r\cos(\theta))^2 + (r\sin(\theta))^2)}{2}) &&\\
+  &= \frac{1}{2\pi} r \exp(-\frac{r^2}{2}) &&\\
+  &= \left(\frac{1}{2\pi}\right) \left(r \exp(-\frac{r^2}{2})\right) &&\\
+  &= f_\theta(\theta) * f_R(r)
+\end{align*}
+
+\noindent
+It follows that $R$ and $\theta$ are independently distributed.
+
+\noindent
+Additionally, since $f_{\theta}$ follows a uniform distribution on $[0, 2\pi]$, it follows that $f_{\phi}$ also follows a uniform distribution on $[0, 2\pi]$ and is independent from $R$.
+\newline
+
+\noindent
+Finally, we have:
+\begin{align*}
+  f_{Y_1, Y_2} (y_1, y_2) 
+  &= f_{R, \theta} (r, \theta) * \mathbf{|J|} &&\\
+  &= \left(\frac{1}{2\pi}\right) \left(r \exp(-\frac{r^2}{2})\right) * \frac{1}{r} &&\\
+  &= \frac{1}{2\pi} \exp(-\frac{(y_1^2 + y_2^2)}{2}) &&\\
+  &= \left(\frac{1}{2\pi} \exp(-\frac{(y_1^2)}{2})\right)
+   \left(\frac{1}{2\pi} \exp(-\frac{(y_2^2)}{2})\right)  &&\\
+  \implies& Y_1, Y_2 \text{ are independent.}
+\end{align*}
+\newpage
+
+\section*{5}
+\noindent
+Suppose that $X$ and $Y$ have a joint normal distribution with $EX = EX = 0$, $VarX = \sigma_x^2$, $VarY = \sigma_y^2$, and correlation coefficient $\rho$. Compute EXY and VarXY.
+
+\noindent
+Remark: One may use the fact that $X$ and a suitable linear combination of $X$ and $Y$ are independent.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\noindent
+First, we define $Z = Y - aX$, where $a = \rho\frac{\sigma_y}{\sigma_x}$. Both $X$ and $Z$ are linear combinations of $X$ and $Y$, so $(X, Z)'$ is also a normal vector (Theorem 3.1), with $EZ = 0$.
+
+\noindent
+Next, we compute the covariance of $X$ and $Z$:
+\begin{align*}
+  Cov[X, Z]
+  &= Cov[X, Y] - a * Var[X] &&\\
+  &= \rho\sigma_x\sigma_y - \rho\frac{\sigma_y}{\sigma_x} * \sigma_x^2 &&\\
+  &= 0 &&\\
+  \implies& X \text{ and } Z \text{ are independent (Theorem 7.1).}
+\end{align*}
+
+\noindent
+Next, we compute the variance of $Z$:
+\begin{align*}
+  Var[Z]
+  &= Var[Y] + a^2 * Var[X] - 2a * Cov[X, Y] &&\\
+  &= \sigma_y^2 + \rho^2\sigma_y^2 - 2\rho^2\sigma_y^2 &&\\
+  &= \sigma_y^2 (1 - \rho^2)
+\end{align*}
+
+\noindent
+Next, we compute $E[XY]$:
+\begin{alignat*}{2}
+  & & Y &= Z + aX \\
+  \implies & & XY &= XZ + aX^2 \\
+  \implies & & E[XY] &= E[X]*E[Z] + a * E[X^2] \\
+  & & &= 0 + \rho\frac{\sigma_y}{\sigma_x} * \sigma_x^2 \\
+  & & &= \rho\sigma_x\sigma_y
+\end{alignat*}
+
+\noindent
+Then, to find $Var[XY]$, we compute $E[(XY)^2]$, using that $X$ and $Z$ are independent, $E[X^3] = 0$ and $E[X^4] = 3\sigma_x^4$:
+\begin{alignat*}{2}
+  & & XY &= XZ + aX^2 \\
+  \implies & & (XY)^2 &= X^2 (Z + aX)^2 \\
+  \implies & & E[(XY)^2] &= E[X^2]*E[Z^2] + 2a * E[X^3]*E[Z] + a^2 * E[X^4] \\
+  & & &= \sigma_x^2 * \sigma_y^2 (1 - \rho^2) + 0 + \rho^2\frac{\sigma_y^2}{\sigma_x^2} * 3\sigma_x^4 \\
+  & & &= \sigma_x^2\sigma_y^2 (1 + 2\rho^2)
+\end{alignat*}
+
+\noindent
+Finally, we compute $Var[XY]$:
+\begin{alignat*}{2}
+  & & Var[XY] &= E[(XY)^2] - (E[XY])^2 \\
+  & & &= \sigma_x^2\sigma_y^2 (1 + 2\rho^2) - \rho^2\sigma_x^2\sigma_y^2 \\
+  \implies & & Var[XY] &= \sigma_x^2\sigma_y^2 (1 + \rho^2).
+\end{alignat*}
+\newpage
+
+\section*{8.}
+\noindent
+In Section 6 we found that conditional distribution of normal vectors are normal. The converse is, however, not true. Namely, consider the bivariate density
+\begin{align*}
+  f_{X,Y} (x,y) = C\cdot\exp\{-(1+x^2)(1+y^2)\}, \quad \infty<x,y<\infty
+\end{align*}
+
+\noindent
+where $C$ is a normalizing constant. This is not a bivariate normal density.
+
+\noindent
+Show that inspite of of this the conditional distributions are normal, that is, compute the conditional densities $f_{Y|X=x}(y)$ and $f_{X|Y=y}(x)$ and show that they are normal densities.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\noindent
+First, we compute the marginal distributions $f_X(x)$ and $f_Y(y)$:
+\begin{align*}
+  f_X(x) 
+  &= \int_{y=-\infty}^{\infty} f_{X,Y}(x,y) dy &&\\
+  &= \int_{y=-\infty}^{\infty} C\cdot\exp\{-(1+x^2)(1+y^2)\} dy &&\\
+  &= \int_{y=-\infty}^{\infty} C\cdot\exp\{-(x^2y^2+ x^2 + y^2 + 1)\} dy &&\\
+  &= C\cdot\exp\{-(x^2 + 1)\}
+  \int_{y=-\infty}^{\infty} \exp\{-(y^2 (1 + x^2))\} dy &&\\
+  &= C\cdot\exp\{-(x^2 + 1)\}
+  \sqrt{\frac{\pi}{(1+x^2)}} &&\\
+  f_Y(y)
+  &= C\cdot\exp\{-(y^2 + 1)\}
+  \sqrt{\frac{\pi}{(1+y^2)}} \tag*{(By symmetry to $f_X(x)$)}
+\end{align*}
+
+\noindent
+Next, we computethe conditional distributions $f_{X|Y=y}(x)$ and $f_{Y|X=x}(y)$:
+\begin{align*}
+  f_{X|Y=y}(x)
+  &= \frac{f_{X,Y}(x,y)}{f_Y(y)} &&\\
+  &= \frac{C\cdot\exp\{-(1+x^2)(1+y^2)\}}{C\cdot\exp\{-(y^2 + 1)\}\sqrt{\frac{\pi}{(1+y^2)}}} &&\\
+  &= \sqrt{\frac{(1+y^2)}{\pi}} \exp\{-x^2(1+y^2)\} &&\\
+  f_{Y|X=x}(y)
+  &= \frac{f_{X,Y}(x,y)}{f_X(x)} &&\\
+  &= \sqrt{\frac{(1+x^2)}{\pi}} \exp\{-y^2(1+x^2)\} &&\\
+  \implies& f_{Y|X=x}(y) \in N(0, \frac{1}{2(1+x^2)}) &&\\
+\end{align*}
+
+\noindent
+This shows that $f_{X|Y=y}(x) \in N(0, \frac{1}{2(1+y^2)})$ and $f_{Y|X=x}(y) \in N(0, \frac{1}{2(1+x^2)})$.
+\newpage
+
+\section*{9.}
+\noindent
+Suppose that the random variables $X$ and $Y$ are independent and $N(0, \sigma^2)$-distributed.
+
+\noindent
+(a) Show that $X/Y \in C(0,1)$.
+
+\noindent
+(b) Show that $X+Y$ and $X-Y$ are independent.
+
+\noindent
+(c) Determine the distribution of $(X-Y)/(X+Y)$ \quad (see also Problem 1.43(b)).
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\subsection*{(a)}
+\noindent
+Let $U = \frac{X}{Y}$ and $V = Y$. Then the inverse transformation is:
+\begin{align*}
+  X &= UV &&\\
+  Y &= V &&\\
+  \implies \mathbf{|J|} &= \begin{vmatrix}
+    v & u \\
+    0 & 1
+  \end{vmatrix} = v \implies |J| = |v|.
+\end{align*}
+
+\noindent
+The joint density of $X$ and $Y$ is:
+\begin{align*}
+  f_{X,Y}(x,y) = \frac{1}{2\pi\sigma^2} \exp\left(-\frac{x^2 + y^2}{2\sigma^2}\right)
+\end{align*}
+
+\noindent
+So, the joint density of $U$ and $V$ is:
+\begin{align*}
+  f_{U,V}(u,v)
+  &= f_{X,Y}(uv, v) * \mathbf{|J|} &&\\
+  &= \frac{|v|}{2\pi\sigma^2} \exp\left(-\frac{(uv)^2 + v^2}{2\sigma^2}\right) &&\\
+  &= \frac{|v|}{2\pi\sigma^2} \exp\left(-\frac{v^2(1 + u^2)}{2\sigma^2}\right)
+\end{align*}
+
+\noindent
+Next, we compute the marginal density of $U$. The integrand is an even function of $v$, so:
+\begin{align*}
+  f_U(u)
+  &= \int_{v=-\infty}^{\infty} f_{U,V}(u,v) dv &&\\
+  &= 2 \int_{v=0}^{\infty} \frac{v}{2\pi\sigma^2} \exp\left(-\frac{v^2(1 + u^2)}{2\sigma^2}\right) dv &&\\
+  &= \frac{1}{\pi\sigma^2} \left[-\frac{\sigma^2}{(1 + u^2)} \exp\left(-\frac{v^2(1 + u^2)}{2\sigma^2}\right)\right]_{v=0}^{\infty} &&\\
+  &= \frac{1}{\pi\sigma^2} * \frac{\sigma^2}{(1 + u^2)} &&\\
+  &= \frac{1}{\pi} * \frac{1}{1 + u^2}, \quad -\infty < u < \infty
+\end{align*}
+
+\noindent
+This is the density of the Cauchy distribution $C(0,1)$, so $\frac{X}{Y} \in C(0,1)$.
+
+\subsection*{(b)}
+\noindent
+Let $U = X + Y$ and $V = X - Y$. Since $X$ and $Y$ are independent and normal, $(X, Y)'$ is a normal vector. Then:
+\begin{align*}
+  U &= X + Y &&\\
+  V &= X - Y
+\end{align*}
+
+\noindent
+Both are linear combinations of $X$ and $Y$, so $(U, V)'$ is also a normal vector (Theorem 3.1). For a normal vector, the components are independent iff they are uncorrelated (Theorem 7.1). Since $EX = EY = 0$, we have $EU = EV = 0$, and:
+\begin{align*}
+  \text{Cov}[U, V]
+  &= E[UV] - E[U] * E[V] &&\\
+  &= E[(X + Y)(X - Y)] - (0)(0) &&\\
+  &= E[X^2 - Y^2] &&\\
+  &= E[X^2] - E[Y^2] &&\\
+  &= \sigma^2 - \sigma^2 = 0
+\end{align*}
+
+\noindent
+It follows that $U$ and $V$ are uncorrelated, and therefore independent.
+
+\subsection*{(c)}
+\noindent
+Let $U = X + Y$ and $V = X - Y$ as in (b). From (b), $U$ and $V$ are independent. Both also have mean $0$, since $EX = EY = 0$.
+
+\noindent
+To find their variances, we write the transformation in matrix form:
+\begin{align*}
+  \begin{pmatrix} U \\ V \end{pmatrix} = B \begin{pmatrix} X \\ Y \end{pmatrix},
+  \qquad B = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+\end{align*}
+
+\noindent
+Since $X$ and $Y$ are independent with variance $\sigma^2$, we have $\Lambda_{X,Y} = \sigma^2 I$. Then, by Theorem 2.2:
+\begin{align*}
+  \Lambda_{U,V}
+  &= B \Lambda_{X,Y} B^T &&\\
+  &= \sigma^2 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+  \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} &&\\
+  &= \begin{pmatrix} 2\sigma^2 & 0 \\ 0 & 2\sigma^2 \end{pmatrix}
+\end{align*}
+
+\noindent
+It follows that $U$ and $V$ are independent and $N(0, 2\sigma^2)$-distributed.
+\newline
+
+\noindent
+Finally, applying (a) with $\sigma^2$ replaced by $2\sigma^2$ (the result in (a) holds for any $\sigma^2 > 0$):
+\begin{align*}
+  \frac{X - Y}{X + Y} &= \frac{V}{U} &&\\
+  \implies \frac{X - Y}{X + Y} &\in C(0,1)
+\end{align*}
+\newpage
+
+\section*{15.}
+\noindent
+Let $Y_1, Y_2,$ and $Y_3$ be independent, $N(0,1)$-distributed random variables, and set
+\begin{align*}
+  X_1 &= Y_1 - Y_3, &&\\
+  X_2 &= 2Y_1 + Y_2 - 2Y_3, &&\\
+  X_3 &= -2Y_1 + 3Y_3.
+\end{align*}
+
+\noindent
+Determine the conditional distribution of $X_2$ given that $X_1 + X_3 = x$.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\noindent
+Let $U = X_2$ and $V = X_1 + X_3$. In terms of $Y_1, Y_2,$ and $Y_3$:
+\begin{align*}
+  U &= 2Y_1 + Y_2 - 2Y_3 &&\\
+  V &= (Y_1 - Y_3) + (-2Y_1 + 3Y_3) = -Y_1 + 2Y_3
+\end{align*}
+
+\noindent
+Writing this in matrix form:
+\begin{align*}
+  \begin{pmatrix} U \\ V \end{pmatrix} = B \begin{pmatrix} Y_1 \\ Y_2 \\ Y_3 \end{pmatrix},
+  \qquad B = \begin{pmatrix} 2 & 1 & -2 \\ -1 & 0 & 2 \end{pmatrix}
+\end{align*}
+
+\noindent
+Since $\mathbf{Y} \in N(\mathbf{0}, I)$, it follows from Theorem 3.1 that $(U, V)'$ is normal with mean $\mathbf{0}$ and covariance matrix:
+\begin{align*}
+  \Lambda_{U,V}
+  &= B I B^T &&\\
+  &= \begin{pmatrix} 2 & 1 & -2 \\ -1 & 0 & 2 \end{pmatrix}
+  \begin{pmatrix} 2 & -1 \\ 1 & 0 \\ -2 & 2 \end{pmatrix} &&\\
+  &= \begin{pmatrix} 9 & -6 \\ -6 & 5 \end{pmatrix} &&\\
+  \implies \det \Lambda_{U,V} = 9, \quad \Lambda_{U,V}^{-1}
+  &= \frac{1}{9} \begin{pmatrix} 5 & 6 \\ 6 & 9 \end{pmatrix}
+\end{align*}
+
+\noindent
+The joint density of $U$ and $V$ is:
+\begin{align*}
+  f_{U,V}(u,v)
+  &= \frac{1}{2\pi} \frac{1}{\sqrt{9}}
+  \exp\left(-\frac{1}{2} \frac{1}{9} (5u^2 + 12uv + 9v^2)\right) &&\\
+  &= \frac{1}{6\pi} \exp\left(-\frac{5u^2 + 12uv + 9v^2}{18}\right)
+\end{align*}
+
+\noindent
+Since $V \in N(0, 5)$, its density is:
+\begin{align*}
+  f_V(v) = \frac{1}{\sqrt{10\pi}} \exp\left(-\frac{v^2}{10}\right)
+\end{align*}
+
+\noindent
+Then, the conditional density of $U$ given $V = x$ is:
+\begin{align*}
+  f_{U|V=x}(u)
+  &= \frac{f_{U,V}(u,x)}{f_V(x)} &&\\
+  &= \frac{\sqrt{10\pi}}{6\pi}
+  \exp\left(-\frac{5u^2 + 12ux + 9x^2}{18} + \frac{x^2}{10}\right)
+\end{align*}
+
+\noindent
+We want to write this in the form of a normal density, $\exp\left(-\frac{1}{2}\frac{(u - \mu)^2}{\sigma^2}\right)$, so that we can read off $\mu$ and $\sigma^2$. For this, we complete the square in $u$:
+\begin{align*}
+  5u^2 + 12ux + 9x^2
+  &= 5\left(u^2 + \frac{12}{5}ux\right) + 9x^2 &&\\
+  &= 5\left(u + \frac{6x}{5}\right)^2 - \frac{36x^2}{5} + 9x^2 &&\\
+  &= 5\left(u + \frac{6x}{5}\right)^2 + \frac{9x^2}{5}
+\end{align*}
+
+\noindent
+Substituting this into the exponent:
+\begin{align*}
+  -\frac{5u^2 + 12ux + 9x^2}{18} + \frac{x^2}{10}
+  &= -\frac{5}{18}\left(u + \frac{6x}{5}\right)^2 - \frac{x^2}{10} + \frac{x^2}{10} &&\\
+  &= -\frac{5}{18}\left(u + \frac{6x}{5}\right)^2 &&\\
+  &= -\frac{1}{2} \frac{\left(u + \frac{6x}{5}\right)^2}{9/5}
+\end{align*}
+
+\noindent
+Therefore, the conditional density is:
+\begin{align*}
+  f_{U|V=x}(u)
+  &= \frac{1}{\sqrt{2\pi}\sqrt{9/5}}
+  \exp\left(-\frac{1}{2} \frac{\left(u - \left(-\frac{6x}{5}\right)\right)^2}{9/5}\right) &&\\
+  \implies& f_{X_2|X_1+X_3=x}(x_2) \in N\left(-\frac{6x}{5}, \frac{9}{5}\right).
+\end{align*}
+
+\newpage
+\section*{19.}
+\noindent
+The random vector $\mathbf{X}$ has a three-dimensional normal distribution with expectation $\mathbf{0}$ and covariance matrix $\Lambda$ given by
+\begin{align*}
+  \Lambda = \begin{pmatrix} 2 & 1 & -1 \\ 1 & 3 & 0 \\ -1 & 0 & 5 \end{pmatrix}.
+\end{align*}
+
+\noindent
+Find the distribution of $X_2$ given that $X_1 + X_3 = 1$.
+
+\begin{center}
+  \underline{Solution:}
+\end{center}
+
+\noindent
+Let $U = X_2$ and $V = X_1 + X_3$. Writing this in matrix form:
+\begin{align*}
+  \begin{pmatrix} U \\ V \end{pmatrix} = B \begin{pmatrix} X_1 \\ X_2 \\ X_3 \end{pmatrix},
+  \qquad B = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}
+\end{align*}
+
+\noindent
+Since $\mathbf{X} \in N(\mathbf{0}, \Lambda)$, it follows from Theorem 3.1 that $(U, V)'$ is normal with mean $\mathbf{0}$ and, by Theorem 2.2, covariance matrix:
+\begin{align*}
+  \Lambda_{U,V}
+  &= B \Lambda B^T &&\\
+  &= \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}
+  \begin{pmatrix} 2 & 1 & -1 \\ 1 & 3 & 0 \\ -1 & 0 & 5 \end{pmatrix}
+  \begin{pmatrix} 0 & 1 \\ 1 & 0 \\ 0 & 1 \end{pmatrix} &&\\
+  &= \begin{pmatrix} 3 & 1 \\ 1 & 5 \end{pmatrix} &&\\
+  \implies \det \Lambda_{U,V} = 14, \quad \Lambda_{U,V}^{-1}
+  &= \frac{1}{14} \begin{pmatrix} 5 & -1 \\ -1 & 3 \end{pmatrix}
+\end{align*}
+
+\noindent
+The joint density of $U$ and $V$ is:
+\begin{align*}
+  f_{U,V}(u,v)
+  &= \frac{1}{2\pi} \frac{1}{\sqrt{14}}
+  \exp\left(-\frac{1}{2} \frac{1}{14} (5u^2 - 2uv + 3v^2)\right) &&\\
+  &= \frac{1}{2\pi\sqrt{14}} \exp\left(-\frac{5u^2 - 2uv + 3v^2}{28}\right)
+\end{align*}
+
+\noindent
+Since $V \in N(0, 5)$, its density is:
+\begin{align*}
+  f_V(v) = \frac{1}{\sqrt{10\pi}} \exp\left(-\frac{v^2}{10}\right)
+\end{align*}
+
+\noindent
+Then, the conditional density of $U$ given $V = x$ is:
+\begin{align*}
+  f_{U|V=x}(u)
+  &= \frac{f_{U,V}(u,x)}{f_V(x)} &&\\
+  &= \frac{\sqrt{10\pi}}{2\pi\sqrt{14}}
+  \exp\left(-\frac{5u^2 - 2ux + 3x^2}{28} + \frac{x^2}{10}\right)
+\end{align*}
+
+\noindent
+We want to write this in the form of a normal density, $\exp\left(-\frac{1}{2}\frac{(u - \mu)^2}{\sigma^2}\right)$, so that we can read off $\mu$ and $\sigma^2$. For this, we complete the square in $u$:
+\begin{align*}
+  5u^2 - 2ux + 3x^2
+  &= 5\left(u^2 - \frac{2}{5}ux\right) + 3x^2 &&\\
+  &= 5\left(u - \frac{x}{5}\right)^2 - \frac{x^2}{5} + 3x^2 &&\\
+  &= 5\left(u - \frac{x}{5}\right)^2 + \frac{14x^2}{5}
+\end{align*}
+
+\noindent
+Substituting this into the exponent:
+\begin{align*}
+  -\frac{5u^2 - 2ux + 3x^2}{28} + \frac{x^2}{10}
+  &= -\frac{5}{28}\left(u - \frac{x}{5}\right)^2 - \frac{x^2}{10} + \frac{x^2}{10} &&\\
+  &= -\frac{5}{28}\left(u - \frac{x}{5}\right)^2 &&\\
+  &= -\frac{1}{2} \frac{\left(u - \frac{x}{5}\right)^2}{14/5}
+\end{align*}
+
+\noindent
+Therefore, the conditional density is:
+\begin{align*}
+  f_{U|V=x}(u)
+  &= \frac{1}{\sqrt{2\pi}\sqrt{14/5}}
+  \exp\left(-\frac{1}{2} \frac{\left(u - \frac{x}{5}\right)^2}{14/5}\right) &&\\
+  \implies& f_{X_2|X_1+X_3=x}(x_2) \in N\left(\frac{x}{5}, \frac{14}{5}\right)
+\end{align*}
+
+\noindent
+Setting $x = 1$:
+\begin{align*}
+  X_2 \mid X_1 + X_3 = 1 \in N\left(\frac{1}{5}, \frac{14}{5}\right).
+\end{align*}
+
+\end{document}
