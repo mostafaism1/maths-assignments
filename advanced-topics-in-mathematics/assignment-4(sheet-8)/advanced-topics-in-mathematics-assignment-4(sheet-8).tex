@@ -1,0 +1,388 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{indentfirst}
+\author{Mostafa Hassanein}
+\title{
+  MTH-691 Advanced Topics in Mathematics \\
+  Assignment 4 (Sheet 8): Stochastic Systems: Finite Markov Chains}
+\date{25 December 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{1.3}
+\noindent
+Consider a Markov chain with state space $\{1,2,3\}$ and transition matrix:
+\begin{align*}
+  \mathbf{P} =
+  \bordermatrix{
+    & 1 & 2 & 3 \cr
+    1 & .4 & .2 & .4 \cr
+    2 & .6 & 0  & .4 \cr
+    3 & .2 & .5 & .3
+  }.
+\end{align*}
+
+\noindent
+What is the probability in the long run that the chain is in state 1? Solve this two different ways: 1) by raising the matrix to a high power; and 2) by directly computing the invariant probability vector as a left eigenvector.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\noindent
+\underline{1)}
+
+\noindent
+Taking the $10^{th}$ power of $P$ (with the help of a matrix calculator), we get:
+\begin{align*}
+  \mathbf{P^{10}} =
+  \bordermatrix{
+    & 1 & 2 & 3 \cr
+    1 & .38 & .26 & .36 \cr
+    2 & .38 & .26 & .36 \cr
+    3 & .38 & .26 & .36 \cr
+  } 
+  = \begin{pmatrix}
+    \bar{\pi} \\
+    \bar{\pi} \\
+    \bar{\pi} \\
+  \end{pmatrix}.
+\end{align*}
+
+\noindent
+The invariant probability $\bar{\pi}$ is any row in the matrix:
+\begin{align*}
+  \bar{\pi} = \begin{pmatrix}
+    .38 \\
+    .26 \\
+    .36
+  \end{pmatrix}.
+\end{align*}
+
+\noindent
+The probability in the long run that the chain is in state 1 is given by $\bar{\pi}(1)$:
+\begin{align*}
+  \bar{\pi}(1) = .26.
+\end{align*}
+\newpage
+
+\noindent
+\underline{2)}
+\newline
+
+\noindent
+Setting up the eigenvalue problem:
+\begin{align*}
+  &\bar{\pi} P = \bar{\pi} &&\\
+  \implies& \left(\bar{\pi}(1), \bar{\pi}(2), \bar{\pi}(3)\right)
+  \begin{pmatrix}
+    .4 & .2 & .4 \\
+    .6 & 0  & .4 \\
+    .2 & .5 & .3 \\
+  \end{pmatrix}
+  =
+  \left(\bar{\pi}(1), \bar{\pi}(2), \bar{\pi}(3)\right) &&\\
+  \implies& 0.4 \bar{\pi}(1) + 0.6 \bar{\pi}(2) + 0.2 \bar{\pi}(3) = \bar{\pi}(1) \\
+  & 0.2 \bar{\pi}(1) + 0.5 \bar{\pi}(3) = \bar{\pi}(2) \\
+  & 0.4 \bar{\pi}(1) + 0.4 \bar{\pi}(2) + 0.3 \bar{\pi}(3) = \bar{\pi}(3) \\
+  & \bar{\pi}(1) + \bar{\pi}(2) + \bar{\pi}(3) = 1 \\
+  \implies& \bar{\pi} = (0.38, 0.26, 0.36).
+\end{align*}
+
+\noindent
+The probability in the long run that the chain is in state 1 is given by $\bar{\pi}(1)$:
+\begin{align*}
+  \bar{\pi}(1) = .26.
+\end{align*}
+\newpage
+
+\section*{1.6}
+\noindent
+Assume that the chain in Exercise 1.3 starts in state 2. What is the expected number of time intervals until the chain is in state 2 again?
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\noindent
+The fraction of time spent in state 2 is given by $\bar{\pi}(2) = 0.26$.
+\newline
+
+\noindent
+The expected number of time intervals until the chain is in state 2 again is given by the reciprocal:
+\begin{align*}
+  E(T) 
+  &= \frac{1}{\bar{\pi}(2)} &&\\
+  &= \frac{1}{0.26} = 3.85.
+\end{align*}
+\newpage
+
+\section*{1.10}
+\noindent
+Suppose $X_n$ is a Markov chain with state space $\{0,1,\ldots, 6\}$ and transition probabilities
+\begin{align*}
+  &p(0,0)=\frac{3}{4}, \: p(0,1)=\frac{1}{4}, &&\\
+  &p(1,0)=\frac{1}{2}, \: p(1,1)=\frac{1}{4}, \: p(1,2)=\frac{1}{4}, \: 
+  p(6,0)=\frac{1}{4}, \: p(6,5)=\frac{1}{4}, \: p(6,6)=\frac{1}{2}, &&\\
+  &\text{and for } j=2,3,4,5: \quad p(j, 0) = p(j, j-1) = p(j,j) = p(j, j+1) = \frac{1}{4}.
+\end{align*}
+
+\noindent
+(a) Is this chain irreducible? Is it aperiodic?
+
+\noindent
+(b) Suppose the chain has been running for a long time and we start watching the chain. What is the probability that the next three states will be 4,5,0 in that order?
+
+\noindent
+(c) Suppose the chain starts in state 1. What is the probability that it reaches state 6 before reaching state 0?
+
+\noindent
+(d) Suppose the chain starts in state 3. What is the expected number of steps until the chain is in state 3 again?
+
+\noindent
+(e) Suppose the chain starts in state 0. What is the expected number of steps until the chain is in state 6?
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\noindent
+We begin by writing the transition matrix:
+\begin{align*}
+  \mathbf{P} =
+  \bordermatrix{
+    & 0 & 1 & 2 & 3 & 4 & 5 & 6 \cr
+      0 & .75 & .25 & 0 & 0 & 0 & 0 & 0 \cr
+      1 & .5 & .25 & .25 & 0 & 0 & 0 & 0 \cr
+      2 & .25 & .25 & .25 & .25 & 0 & 0 & 0 \cr
+      3 & .25 & 0 & .25 & .25 & .25 & 0 & 0 \cr
+      4 & .25 & 0 & 0 & .25 & .25 & .25 & 0 \cr
+      5 & .25 & 0 & 0 & 0 & .25 & .25 & .25 \cr
+      6 & .25 & 0 & 0 & 0 & 0 & .25 & .5 \cr
+  }
+\end{align*}
+
+\noindent
+By studying the transition matrix, we see that the state space forms a connected graph. This implies that all states communicate with each other, and there's a single communication class.
+\newline
+
+\noindent
+\underline{(a)}
+\newline
+
+\noindent
+\underline{Reducibility: } Since there's a single communication class, the chain is \underline{irreducible}.
+\newline
+
+\noindent
+\underline{Periodicity: } Since $\forall j: \: p(j,j) \neq 0$, then $d = 1$; and thus the chain is \underline{aperiodic}. 
+\newline
+
+\noindent
+For parts (b) to (e), we must first compute the invariant probability vector (the stationary vector) $\bar{\pi}$.
+
+\noindent
+We can find the invariant probability vector by either computing a high power of $\mathbf{P}$ or computing the right eigenvector of $\mathbf{P}$. We go for the second approach.
+\newline
+
+\noindent
+We set the eigenvalue problem:
+\begin{align*}
+  &\bar{\pi} \mathbf{P} = \bar{\pi} &&\\
+  \implies& 
+  \begin{pmatrix}
+    \bar{\pi}(0) \\
+    \bar{\pi}(1) \\
+    \bar{\pi}(2) \\
+    \bar{\pi}(3) \\
+    \bar{\pi}(4) \\
+    \bar{\pi}(5) \\
+    \bar{\pi}(6)
+  \end{pmatrix}^T
+  \begin{pmatrix}
+    .75 & .25 & 0 & 0 & 0 & 0 & 0 \\
+    .5 & .25 & .25 & 0 & 0 & 0 & 0 \\
+    .25 & .25 & .25 & .25 & 0 & 0 & 0 \\
+    .25 & 0 & .25 & .25 & .25 & 0 & 0 \\
+    .25 & 0 & 0 & .25 & .25 & .25 & 0 \\
+    .25 & 0 & 0 & 0 & .25 & .25 & .25 \\
+    .25 & 0 & 0 & 0 & 0 & .25 & .5
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \bar{\pi}(0) \\
+    \bar{\pi}(1) \\
+    \bar{\pi}(2) \\
+    \bar{\pi}(3) \\
+    \bar{\pi}(4) \\
+    \bar{\pi}(5) \\
+    \bar{\pi}(6)
+  \end{pmatrix}^T &&\\
+  &\bar{\pi}(0) + \bar{\pi}(1) + \bar{\pi}(2) + \bar{\pi}(3) + \bar{\pi}(4) + \bar{\pi}(5) + \bar{\pi}(6) = 1.
+\end{align*}
+
+Solving this system, we get:
+\begin{align*}
+  \begin{pmatrix}
+    \bar{\pi}(0) \\
+    \bar{\pi}(1) \\
+    \bar{\pi}(2) \\
+    \bar{\pi}(3) \\
+    \bar{\pi}(4) \\
+    \bar{\pi}(5) \\
+    \bar{\pi}(6)
+  \end{pmatrix}
+  = 
+  \begin{pmatrix}
+    0.6180 \\
+    0.2361 \\
+    0.0902 \\
+    0.0345 \\
+    0.0133 \\
+    0.0053 \\
+    0.0027
+  \end{pmatrix}
+\end{align*}
+
+\noindent
+\underline{(b)}
+\begin{align*}
+  P\Bigl(X_{n+1}=4, X_{n+2}=5, X_{n+3}=0\Bigr) 
+  &= \bar{\pi}(4) * p(4,5) * p(5,0) &&\\
+  &= 0.0133 * 0.25 * 0.25 = 0.00083.
+\end{align*}
+
+\noindent
+\underline{(c)}
+\newline
+
+\noindent
+Let $h(j)$ represent the probability of reaching state 6 before reaching state 0, starting from state $j$. $h$ will be defined recursively as follows:
+\begin{align*}
+  &h(j) = \sum_{k} p(j,k)h(k), \quad j \in \{1,2,3,4,5\},
+\end{align*}
+
+\noindent
+with the boundary conditions:
+\begin{align*}
+  &h(0) = 0 &&\\
+  &h(6) = 1.
+\end{align*}
+
+\noindent
+Expanding the recurrence for $j=1,\ldots,5$, we get:
+\begin{align*}
+  h(1) 
+  &= .5 h(0) + .25 h(1) + .25 h(2) &&\\
+  &= .25 h(1) + .25 h(2) &&\\
+  h(2) 
+  &= .25 h(0) + .25 h(1) + .25 h(2) + .25 h(3) &&\\
+  &= .25 h(1) + .25 h(2) + .25 h(3) &&\\
+  h(3) &= .25 h(0) + .25 h(2) + .25 h(3) + .25 h(4) &&\\
+  &= .25 h(2) + .25 h(3) + .25 h(4) &&\\
+  h(4) &= .25 h(0) + .25 h(3) + .25 h(4) + .25 h(5) &&\\
+  &= .25 h(3) + .25 h(4) + .25 h(5) &&\\
+  h(5) &= .25 h(0) + .25 h(4) + .25 h(5) + .25 h(6) &&\\
+  &= .25 h(4) + .25 h(5) + .25 &&\\
+\end{align*}
+
+\noindent
+Solving this 5x5 linear system. Solving the system using Gaussian Elimination, we get:
+\begin{align*}
+  h(j) = \begin{pmatrix}
+    0 \\
+    0.0069 \\
+    0.0208 \\
+    0.0555 \\
+    0.1458 \\
+    0.3819 \\
+    1
+  \end{pmatrix}
+\end{align*}
+
+\noindent
+The probability of reaching state 6 before reaching state 0, starting from state 1, is:
+\begin{align*}
+  h(1) = 0.0069.
+\end{align*}
+
+\noindent
+\underline{(d)}
+\begin{align*}
+  E(T) 
+  &= \frac{1}{\bar{\pi}(3)} &&\\
+  &= \frac{1}{0.0345} = 30.
+\end{align*}
+
+\noindent
+\underline{(e)}
+\newline
+
+\noindent
+Note to self: \underline{First-step Analysis} is a technique for solving Markov chain questions by conditioning on the very first transition ($X_1$ given $X_0$ = i), applying the law of total probability (or total expectation) and the Markov property to turn a multi-step problem into a small linear system.
+\newline
+
+\noindent
+We will solve this part using the technique of "First-Step Analysis".
+\newline
+
+\noindent
+Let $m(j)$ be the expected number of steps to reach state 6 starting from state $j$. $m$ will be defined recursively as follows:
+\begin{align*}
+  m(j) = 1 + \sum_{k} p(j,k)*m(k),
+\end{align*}
+\noindent
+with the boundary conditions:
+\begin{align*}
+  m(6) = 0 \tag*{(already at state 6)}
+\end{align*}
+
+\noindent
+Expanding the recurrence for $j=0,\ldots,5$, we get:
+\begin{align*}
+  m(0) &= 1 + .75 m(0) + .25 m(1) &&\\
+  m(1) &= 1 + .5 m(0) + .25 m(1) + .25 m(2) &&\\
+  m(2) &= 1 + .25 m(0) + .25 m(1) + .25 m(2) + .25 m(3) &&\\
+  m(3) &= 1 + .25 m(0) + .25 m(2) + .25 m(3) + .25 m(4) &&\\
+  m(4) &= 1 + .25 m(0) + .25 m(3) + .25 m(4) + .25 m(5) &&\\
+  m(5) &= 1 + .25 m(0) + .25 m(4) + .25 m(5) + .25 m(6) &&\\
+  &= 1 + .25 m(0) + .25 m(4) + .25 m(5) &&
+\end{align*}
+
+\noindent
+with the boundary condition $m(6) = 0$. Rearranging terms:
+\begin{align*}
+  &.25 m(0) - .25 m(1) = 1 &&\\
+  &-.5 m(0) + .75 m(1) - .25 m(2) = 1 &&\\
+  &-.25 m(0) - .25 m(1) + .75 m(2) - .25 m(3) = 1 &&\\
+  &-.25 m(0) - .25 m(2) + .75 m(3) - .25 m(4) = 1 &&\\
+  &-.25 m(0) - .25 m(3) + .75 m(4) - .25 m(5) = 1 &&\\
+  &-.25 m(0) - .25 m(4) + .75 m(5) = 1
+\end{align*}
+
+\noindent
+Solving this 6x6 linear system. Solving the system using Gaussian Elimination, we get:
+\begin{align*}
+  m(j) = \begin{pmatrix}
+    928 \\
+    924 \\
+    912 \\
+    880 \\
+    796 \\
+    576 \\
+    1
+  \end{pmatrix}
+\end{align*}
+
+\noindent
+The expected number of steps to reach state 6 starting from state 1, is:
+\begin{align*}
+  m(1) = 928.
+\end{align*}
+\newline
+
+\end{document}

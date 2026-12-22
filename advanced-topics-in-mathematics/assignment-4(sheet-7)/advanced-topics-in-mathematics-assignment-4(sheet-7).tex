@@ -1,0 +1,181 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{indentfirst}
+\author{Mostafa Hassanein}
+\title{
+  MTH-691 Advanced Topics in Mathematics \\
+  Assignment 4 (Sheet 7): Stochastic Systems: Preliminaries}
+\date{25 December 2026}
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{0.2}
+\noindent
+Find the function $f(n)=, \: n=0,1,\ldots, 10$ that satisfies
+\begin{align*}
+  f(n) = \frac{1}{4}f(n-1) + \frac{3}{4}f(n+1), \: n=1,2,\ldots,
+\end{align*}
+\noindent
+and $f(0)=0, \: f(1)=1$.
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+
+\noindent
+\underline{Classification:} This is a second-order linear recurrence equation.
+\newline
+
+\noindent
+We begin by re-arranging the recurrence relation so that $f(n+1)$ is on the LHS:
+\begin{align*}
+  f(n+1) = \frac{4}{3} \left[f(n) - \frac{1}{4}f(n-1)\right] = \frac{4}{3} f(n) - \frac{1}{3} f(n-1).
+\end{align*}
+
+\noindent
+Next, we guess a solution of the form $f(n) = \alpha^n, \: \alpha \neq 0$:
+\begin{align*}
+  &\alpha^{n+1} = \frac{4}{3} \alpha^n - \frac{1}{3} \alpha^{n-1} &&\\
+  \implies& \alpha^2 = \frac{4}{3} \alpha - \frac{1}{3} &&\\
+  \implies& \alpha^2 - \frac{4}{3} \alpha + \frac{1}{3} = 0.
+\end{align*}
+
+\noindent
+Next, we compute the discriminant to classify the solution:
+\begin{align*}
+  &\sqrt{b^2 - 4ac} = \sqrt{\frac{16}{9} - \frac{4}{3}} = \sqrt{\frac{4}{9}} = \frac{2}{3} \neq 0 &&\\
+  \implies& \text{Case I: 2 distinct roots } \alpha_1 \text{ and } \alpha_2 &&\\
+  \implies& \text{The solution has the form: } f(n) = c_1 \alpha_1^n + c_2 \alpha_2^n 
+\end{align*}
+
+\noindent
+Next, we solve the resulting quadratic equation for $\alpha_1$ and $\alpha_2$ by applying the quadratic formula:
+\begin{align*}
+  \alpha 
+  &= \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} = \frac{\frac{4}{3} \pm \frac{2}{3}}{2} &&\\ 
+  \implies& \alpha_1 = 1,\: \alpha_2 = \frac{1}{3} &&\\
+  \implies& f(n) = c_1 \left(1\right)^n + c_2 \left(\frac{1}{3}\right)^n = c_1 + c_2 \left(\frac{1}{3}\right)^n.
+\end{align*}
+
+\noindent
+Next, we solve for $c_1$ and $c_2$ by applying the initial conditions:
+\begin{align*}
+  &f(0) = 0 \implies c_1 + c_2 = 0 &&\\
+  &f(1) = 1 \implies c_1 + \frac{1}{3} c_2 = 1 &&\\
+  \implies& c_1 = \frac{3}{2}, \: c_2 = -\frac{3}{2} &&\\
+  \implies& f(n) = \frac{3}{2} - \frac{3}{2}\left(\frac{1}{3}\right)^n.
+\end{align*}
+
+\newpage
+
+\section*{0.6}
+\noindent
+(a) Find all functions $f$ from the real numbers to the real numbers such that for all $x$,
+\begin{align*}
+  f^{\prime\prime}(x) + f^{\prime}(x) + f(x) = 0
+\end{align*}
+(b) Find all functions $f$ from the integers to the real numbers such that for all $n$,
+\begin{align*}
+  f(n+2) = -f(n) - f(n+1)
+\end{align*}
+
+\begin{center}
+  \textbf{\underline{Solution:}}  
+\end{center}
+\underline{(a):}
+\newline
+
+\noindent
+\underline{Classification:} This is a second-order linear differential equation.
+\newline
+
+\noindent
+The general solution is a linear combination of 2 linearly independent solutions:
+\begin{align*}
+  f(x) = c_1 f_1(x) + c_2 f_2(x)
+\end{align*}
+
+\noindent
+Next, to find $f_1$ and $f_2$, we guess a solution of the form:
+\begin{align*}
+  f(x) = e^{\lambda x}
+\end{align*}
+
+\noindent
+Substituting into the differential equation:
+\begin{align*}
+  &\lambda^2 e^{\lambda x} + \lambda e^{\lambda x} + e^{\lambda x} = 0 &&\\
+  \implies& \lambda^2 + \lambda + 1 = 0.
+\end{align*}
+
+\noindent
+Next, we compute the roots as follows:
+\begin{align*}
+  \lambda 
+  &= \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} &&\\
+  &= \frac{-1 \pm \sqrt{1 - 4}}{2} = \frac{-1}{2} \pm \frac{\sqrt{3}}{2}i.
+\end{align*}
+
+\noindent
+The general solution is:
+\begin{align*}
+  f(x) 
+  &= c_1 e^{\left[\frac{-1}{2} + \frac{\sqrt{3}}{2}i\right] x} + c_2 e^{\left[\frac{-1}{2} - \frac{\sqrt{3}}{2}i\right] x}
+\end{align*}
+
+\noindent
+To impose the condition that $f$ is real we must have:
+\begin{align*}
+   c_2 = \bar{c_1}.
+\end{align*}
+
+\noindent
+Putting it all together:
+\begin{align*}
+  f(x) 
+  &= c_1 e^{\left[\frac{-1}{2} + \frac{\sqrt{3}}{2}i\right] x} + \bar{c_1} e^{\left[\frac{-1}{2} - \frac{\sqrt{3}}{2}i\right] x}
+\end{align*}
+Alternatively, we could expand the complex exponentials in $f$ using Euler's identity:
+\begin{align*}
+  f(x) &= e^{\frac{-x}{2}} \left(A \cos(\frac{\sqrt{3}}{2}x) + B \sin(\frac{\sqrt{3}}{2}x) \right) \tag*{(By Euler's identity)}
+\end{align*}
+\newpage
+
+\noindent
+\underline{(b):}
+\newline
+
+\noindent
+We begin by guessing a solution of the form $f(n) = \alpha^n, \: \alpha \neq 0$:
+\begin{align*}
+  &f(n+2) = -f(n) - f(n+1) &&\\
+  \implies&\alpha^{n+2} = - \alpha^n - \alpha^{n+1} &&\\
+  \implies& \alpha^2 = -1 - \alpha &&\\
+  \implies& \alpha^2 + \alpha + 1 = 0.
+\end{align*}
+
+\noindent
+This is the same second-order equation as in part (a). Therefore, similarly, the 2 roots are:
+\begin{align*}
+  \alpha 
+  &= \frac{-1}{2} \pm \frac{\sqrt{3}}{2}i.
+\end{align*}
+
+\noindent
+And, the general solution is, simlarly:
+\begin{align*}
+  f(n) 
+  &= c_1 \alpha^{\left[\frac{-1}{2} + \frac{\sqrt{3}}{2}i\right] n} + \bar{c_1} \alpha^{\left[\frac{-1}{2} - \frac{\sqrt{3}}{2}i\right] n}.
+\end{align*}
+
+\noindent
+Alternatively, we could expand the complex exponentials in $f$ using Euler's identity:
+\begin{align*}
+  f(n) &= A\cos\left(\frac{2 \pi n}{3}\right) + B\sin\left(\frac{2 \pi n}{3}\right) \tag*{(By Euler's identity)}
+\end{align*}
+
+\end{document}
